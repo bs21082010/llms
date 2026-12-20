@@ -44,9 +44,9 @@ Everything works directly from **`index.html`** with **zero external CDN, font, 
 4. Optional: turn on **Lite Mode** in Settings if your laptop is low on RAM.
 
 ### 2. Android Phone (Install Like an `.apk`)
-1. Enable **GitHub Pages** for this repo: **Settings → Pages → Source: `main` branch (`/root`)**.
-2. Open your live link (`https://bs21082010.github.io/llms/`) in Chrome or Firefox on your phone.
-3. Tap **Menu → Add to Home screen** (or **Install App** in the sidebar) to launch BitBox AI full-screen like a tiny `.apk`.
+- **Deploy on Vercel (1-click):** [Deploy `bs21082010/llms` on Vercel](https://vercel.com/new/import?s=https://github.com/bs21082010/llms) — no build command needed; Vercel serves `index.html` automatically with PWA headers from `vercel.json`.
+- **Or enable GitHub Pages:** **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**.
+- Open your live URL in Chrome or Firefox on your phone and tap **Menu → Add to Home screen** (or **Install App** in the sidebar) to launch BitBox AI full-screen like a tiny `.apk`.
 
 ---
 
