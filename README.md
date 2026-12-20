@@ -44,6 +44,7 @@ Everything works directly from **`index.html`** with **zero external CDN, font, 
 4. Optional: turn on **Lite Mode** in Settings if your laptop is low on RAM.
 
 ### 2. Android Phone (Install Like an `.apk`)
+- **Deploy on Coolify:** Create a new **Public Repository** resource in Coolify pointing to `https://github.com/bs21082010/llms` (branch `main`), set **Build Pack** to **Dockerfile** (port `80`, healthcheck `/health`) — or **Static** (publish directory `/`) — and click **Deploy**.
 - **Deploy on Vercel (1-click):** [Deploy `bs21082010/llms` on Vercel](https://vercel.com/new/import?s=https://github.com/bs21082010/llms) — no build command needed; Vercel serves `index.html` automatically with PWA headers from `vercel.json`.
 - **Or enable GitHub Pages:** **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**.
 - Open your live URL in Chrome or Firefox on your phone and tap **Menu → Add to Home screen** (or **Install App** in the sidebar) to launch BitBox AI full-screen like a tiny `.apk`.

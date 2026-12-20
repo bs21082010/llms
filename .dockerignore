@@ -1,0 +1,7 @@
+.git
+README.md
+LICENSE
+vercel.json
+Dockerfile
+nginx.conf
+.dockerignore
