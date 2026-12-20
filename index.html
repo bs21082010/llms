@@ -995,10 +995,252 @@
     .composer-hint-right {
       display: none;
     }
+    .mode-switch {
+      margin-right: 4px;
+    }
+    .mode-btn {
+      padding: 4px 6px;
+      font-size: 11px;
+    }
+    .orbit-hud {
+      bottom: 12px;
+      padding: 6px 10px;
+    }
+  }
+
+  /* 3D Workspace Stage */
+  #space3dCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+  }
+  body.view-orbit #space3dCanvas {
+    pointer-events: auto;
+    cursor: grab;
+  }
+  body.view-orbit #space3dCanvas:active {
+    cursor: grabbing;
+  }
+  body.view-2d #space3dCanvas {
+    display: none;
+  }
+
+  .app-shell {
+    z-index: 2;
+    -webkit-perspective: 1200px;
+    perspective: 1200px;
+  }
+  body.view-3d .sidebar,
+  body.view-3d .topbar,
+  body.view-3d .composer-wrap {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  }
+  body.theme-dark.view-3d .sidebar {
+    background-color: rgba(13, 20, 36, 0.88);
+    border-right: 1px solid rgba(56, 189, 248, 0.2);
+  }
+  body.theme-dark.view-3d .topbar {
+    background-color: rgba(11, 18, 34, 0.86);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  }
+  body.theme-dark.view-3d .composer-wrap {
+    background-color: rgba(11, 18, 34, 0.86);
+    border-top: 1px solid rgba(56, 189, 248, 0.2);
+  }
+  body.theme-dark.view-3d .msg-assistant .msg-bubble {
+    background-color: rgba(18, 29, 49, 0.90);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  }
+  body.theme-dark.view-3d .msg-user .msg-bubble {
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.30);
+  }
+  body.theme-dark.view-3d .empty-logo {
+    box-shadow: 0 12px 28px rgba(2, 132, 199, 0.45);
+  }
+  body.theme-light.view-3d .sidebar {
+    background-color: rgba(241, 245, 249, 0.90);
+    border-right: 1px solid rgba(2, 132, 199, 0.22);
+  }
+  body.theme-light.view-3d .topbar {
+    background-color: rgba(255, 255, 255, 0.90);
+    border-bottom: 1px solid rgba(2, 132, 199, 0.22);
+  }
+  body.theme-light.view-3d .composer-wrap {
+    background-color: rgba(255, 255, 255, 0.90);
+    border-top: 1px solid rgba(2, 132, 199, 0.22);
+  }
+  body.theme-light.view-3d .msg-assistant .msg-bubble {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(2, 132, 199, 0.24);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  /* 3D Perspective Card Tilt */
+  .stage-tilt {
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    -webkit-transition: transform 0.16s ease-out;
+    transition: transform 0.16s ease-out;
+  }
+  body.lite-mode .stage-tilt,
+  body.view-2d .stage-tilt {
+    -webkit-transform: none !important;
+    transform: none !important;
+  }
+  body.view-3d .empty-state .chip {
+    -webkit-transition: transform 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+  body.view-3d .empty-state .chip:hover {
+    -webkit-transform: translateY(-2px);
+    transform: translateY(-2px);
+  }
+
+  /* Mode Switcher in Top Bar */
+  .mode-switch {
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    border-radius: 8px;
+    padding: 2px;
+    margin-right: 6px;
+  }
+  body.theme-dark .mode-switch {
+    background-color: #162032;
+    border: 1px solid #334155;
+  }
+  body.theme-light .mode-switch {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+  }
+  .mode-btn {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .mode-btn.active {
+    background-color: #0284c7;
+    color: #ffffff;
+  }
+
+  /* Orbit Full-Stage Mode */
+  body.view-orbit .sidebar,
+  body.view-orbit .messages-scroll,
+  body.view-orbit .composer-wrap {
+    opacity: 0;
+    pointer-events: none;
+  }
+  body.view-orbit .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+  }
+  body.view-orbit .topbar {
+    position: relative;
+    z-index: 25;
+  }
+  body.theme-dark.view-orbit .topbar {
+    background-color: rgba(11, 18, 34, 0.72);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  }
+  body.theme-light.view-orbit .topbar {
+    background-color: rgba(255, 255, 255, 0.78);
+    border-bottom: 1px solid rgba(2, 132, 199, 0.25);
+  }
+
+  .orbit-hud {
+    display: none;
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    z-index: 30;
+    border-radius: 24px;
+    padding: 7px 12px;
+    -webkit-align-items: center;
+    align-items: center;
+    white-space: nowrap;
+    max-width: 96%;
+    overflow-x: auto;
+  }
+  body.view-orbit .orbit-hud {
+    display: -webkit-flex;
+    display: flex;
+  }
+  body.theme-dark .orbit-hud {
+    background-color: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #e2e8f0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  body.theme-light .orbit-hud {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(2, 132, 199, 0.35);
+    color: #0f172a;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+  }
+  .orbit-hud button {
+    padding: 4px 9px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 5px;
+  }
+  .orbit-hud-label {
+    font-size: 11px;
+    margin-right: 6px;
+  }
+  .orbit-badge {
+    display: none;
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    z-index: 25;
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+    text-align: center;
+  }
+  body.view-orbit .orbit-badge {
+    display: block;
+  }
+  body.theme-dark .orbit-badge {
+    background-color: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #bae6fd;
+  }
+  body.theme-light .orbit-badge {
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(2, 132, 199, 0.3);
+    color: #0369a1;
   }
 </style>
 </head>
-<body class="theme-dark">
+<body class="theme-dark view-3d">
+<canvas id="space3dCanvas" aria-hidden="true"></canvas>
+<div id="orbitBadge" class="orbit-badge">3D LLM Workspace &mdash; Drag to orbit &bull; Click any glowing node</div>
+<div id="orbitHud" class="orbit-hud">
+  <span class="orbit-hud-label muted hide-mobile">3D Camera:</span>
+  <button id="orbitZoomOutBtn" type="button" class="btn-secondary" title="Zoom out">&minus;</button>
+  <button id="orbitZoomInBtn" type="button" class="btn-secondary" title="Zoom in">+</button>
+  <button id="orbitResetBtn" type="button" class="btn-secondary" title="Reset angle">Reset</button>
+  <button id="orbitPauseBtn" type="button" class="btn-secondary" title="Pause or resume rotation">Pause</button>
+  <button id="orbitExitBtn" type="button" class="btn-primary" title="Return to chat">Back to Chat</button>
+</div>
 <div class="app-shell">
   <!-- Sidebar -->
   <aside id="sidebar" class="sidebar">
@@ -1043,6 +1285,11 @@
         </button>
       </div>
       <div class="topbar-right">
+        <div class="mode-switch" role="group" aria-label="Workspace view mode">
+          <button id="view3dBtn" type="button" class="mode-btn active" title="3D Studio Chat Mode">3D</button>
+          <button id="viewOrbitBtn" type="button" class="mode-btn" title="Interactive 3D Orbit Workspace">Orbit</button>
+          <button id="view2dBtn" type="button" class="mode-btn" title="Flat Lite 2D Mode">2D</button>
+        </div>
         <button id="openBitGuideTop" class="icon-btn btn-ghost hide-mobile" title="Bit-Size &amp; RAM Calculator">Bit Guide</button>
         <button id="themeToggleBtn" class="icon-btn btn-ghost" title="Toggle Dark/Light Theme">&#9788;</button>
         <button id="openSettingsTop" class="icon-btn btn-ghost" title="Settings &amp; Models">Settings</button>
@@ -1420,6 +1667,9 @@
     }
   };
 
+  var STORAGE_ACTIVE = "bitbox_active_v1";
+  var STORAGE_VIEW = "bitbox_view_v1";
+
   var DEFAULT_SETTINGS = {
     provider: "demo",
     baseUrl: "",
@@ -1439,6 +1689,7 @@
     settings: cloneObj(DEFAULT_SETTINGS),
     sessionApiKey: "",
     theme: "dark",
+    viewMode: "3d",
     attachments: [],
     isGenerating: false,
     abortFn: null,
@@ -1750,13 +2001,43 @@
   /* Theme & Chrome */
   function applyThemeAndMode() {
     var body = document.body;
-    body.className = "theme-" + state.theme + (state.settings.liteMode ? " lite-mode" : "");
+    var effectiveView = state.settings.liteMode && state.viewMode !== "orbit" ? "2d" : state.viewMode;
+    body.className = "theme-" + state.theme + " view-" + effectiveView + (state.settings.liteMode ? " lite-mode" : "");
     $("themeToggleBtn").innerHTML = state.theme === "dark" ? "&#9788;" : "&#9790;";
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute("content", state.theme === "dark" ? "#0f172a" : "#ffffff");
     }
+    var b3 = $("view3dBtn"), bo = $("viewOrbitBtn"), b2 = $("view2dBtn");
+    if (b3 && bo && b2) {
+      b3.className = "mode-btn" + (effectiveView === "3d" ? " active" : "");
+      bo.className = "mode-btn" + (effectiveView === "orbit" ? " active" : "");
+      b2.className = "mode-btn" + (effectiveView === "2d" ? " active" : "");
+    }
     updateModelPill();
+    if (window._bitbox3dUpdate) {
+      window._bitbox3dUpdate(effectiveView);
+    }
+  }
+
+  function setViewMode(mode) {
+    state.viewMode = mode;
+    if (mode === "3d" || mode === "2d") {
+      safeStorageSet(STORAGE_VIEW, mode);
+    }
+    if (mode === "3d" && state.settings.liteMode) {
+      state.settings.liteMode = false;
+      saveSettingsToStorage();
+    }
+    applyThemeAndMode();
+    if (mode === "orbit") {
+      closeSidebar();
+      showToast("3D Orbit Workspace: drag to rotate, click any node!");
+    } else if (mode === "2d") {
+      showToast("Lite 2D mode enabled (0% 3D CPU usage)");
+    } else {
+      showToast("3D Studio mode enabled");
+    }
   }
 
   function updateModelPill() {
@@ -2863,6 +3144,12 @@
       }
     };
 
+    // 3D View Switcher & Orbit HUD
+    $("view3dBtn").onclick = function () { setViewMode("3d"); };
+    $("viewOrbitBtn").onclick = function () { setViewMode("orbit"); };
+    $("view2dBtn").onclick = function () { setViewMode("2d"); };
+    $("orbitExitBtn").onclick = function () { setViewMode("3d"); };
+
     // PWA Install Prompt
     window.addEventListener("beforeinstallprompt", function (e) {
       if (e.preventDefault) e.preventDefault();
@@ -2888,9 +3175,438 @@
     }
   }
 
+  /* Lightweight Pure-Canvas 3D Workspace Engine (Zero WebGL / Zero CDN) */
+  function init3DWorkspace() {
+    var canvas = $("space3dCanvas");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var W = 800, H = 600, dpr = 1;
+    var yaw = 0.45, pitch = -0.32, targetYaw = 0.45, targetPitch = -0.32;
+    var zoom = 1.0, targetZoom = 1.0;
+    var paused = false, running = false, rafId = null;
+    var lastTime = new Date().getTime();
+    var cubeAngle = 0, pulsePhase = 0;
+    var dragging = false, dragMoved = false, lastX = 0, lastY = 0;
+    var hoveredNode = -1;
+    var projectedNodes = [];
+
+    var stars = [];
+    var sIdx;
+    for (sIdx = 0; sIdx < 70; sIdx++) {
+      stars.push({
+        x: (Math.random() - 0.5) * 900,
+        y: (Math.random() - 0.5) * 520,
+        z: (Math.random() - 0.5) * 900,
+        r: Math.random() * 1.4 + 0.6
+      });
+    }
+
+    var CUBE_VERTS = [
+      [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+      [-1, -1, 1],  [1, -1, 1],  [1, 1, 1],  [-1, 1, 1]
+    ];
+    var CUBE_EDGES = [
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7]
+    ];
+
+    var NODES = [
+      { label: "OpenRouter", sub: "100+ Models", action: "provider", value: "openrouter", angle: 0, radius: 195, y: -32, color: "#38bdf8" },
+      { label: "Groq", sub: "Ultra-Fast", action: "provider", value: "groq", angle: 0.785, radius: 195, y: 28, color: "#f97316" },
+      { label: "Gemini", sub: "Google AI", action: "provider", value: "gemini", angle: 1.57, radius: 195, y: -26, color: "#60a5fa" },
+      { label: "Ollama", sub: "Local Wi-Fi", action: "provider", value: "ollama", angle: 2.356, radius: 195, y: 34, color: "#34d399" },
+      { label: "llama.cpp", sub: "1-4bit GGUF", action: "provider", value: "llamacpp", angle: 3.14, radius: 195, y: -30, color: "#a78bfa" },
+      { label: "Bit Lab", sub: "RAM Calc", action: "bitguide", value: "", angle: 3.927, radius: 195, y: 24, color: "#facc15" },
+      { label: "New Chat", sub: "Open Studio", action: "newchat", value: "", angle: 4.712, radius: 195, y: -20, color: "#2dd4bf" },
+      { label: "Settings", sub: "API Keys", action: "settings", value: "", angle: 5.498, radius: 195, y: 30, color: "#f472b6" }
+    ];
+
+    function resize() {
+      W = window.innerWidth || document.documentElement.clientWidth || 800;
+      H = window.innerHeight || document.documentElement.clientHeight || 600;
+      dpr = window.devicePixelRatio && window.devicePixelRatio > 1 ? Math.min(window.devicePixelRatio, 2) : 1;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function project(x, y, z) {
+      var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      var cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+      var rx = x * cosY - z * sinY;
+      var rz = x * sinY + z * cosY;
+      var ry = y * cosP - rz * sinP;
+      var rz2 = y * sinP + rz * cosP;
+      var fov = (W < 600 ? 430 : 620) * zoom;
+      var dist = 560 + rz2;
+      if (dist < 60) dist = 60;
+      var scale = fov / dist;
+      return {
+        x: W * 0.5 + rx * scale,
+        y: H * 0.5 + ry * scale,
+        s: scale,
+        z: rz2
+      };
+    }
+
+    function drawFrame() {
+      var isDark = state.theme === "dark";
+      var isOrbit = state.viewMode === "orbit";
+      var bgColor = isDark ? "#060b16" : "#edf3fa";
+
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, W, H);
+
+      var now = new Date().getTime();
+      var dt = Math.min((now - lastTime) / 1000, 0.08);
+      lastTime = now;
+
+      if (!paused) {
+        var spinBoost = state.isGenerating ? 2.4 : 1.0;
+        cubeAngle += dt * 0.55 * spinBoost;
+        pulsePhase += dt * (state.isGenerating ? 5.2 : 1.8);
+        if (!dragging && !isOrbit) {
+          targetYaw += dt * 0.06 * spinBoost;
+        } else if (!dragging && isOrbit) {
+          targetYaw += dt * 0.14 * spinBoost;
+        }
+      }
+
+      yaw += (targetYaw - yaw) * 0.09;
+      pitch += (targetPitch - pitch) * 0.09;
+      zoom += (targetZoom - zoom) * 0.12;
+
+      // 3D Starfield / Dust
+      var i, p;
+      ctx.fillStyle = isDark ? "rgba(125, 211, 252, 0.38)" : "rgba(2, 132, 199, 0.25)";
+      for (i = 0; i < stars.length; i++) {
+        p = project(stars[i].x, stars[i].y, stars[i].z);
+        if (p.x >= -10 && p.x <= W + 10 && p.y >= -10 && p.y <= H + 10) {
+          var sr = Math.max(0.7, stars[i].r * p.s * 0.9);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, sr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 3D Perspective Floor Grid
+      var gridY = 128;
+      var gridSize = 360;
+      var gridStep = 60;
+      var g, a, b;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = isDark
+        ? (isOrbit ? "rgba(56, 189, 248, 0.20)" : "rgba(56, 189, 248, 0.10)")
+        : (isOrbit ? "rgba(2, 132, 199, 0.20)" : "rgba(2, 132, 199, 0.10)");
+      for (g = -gridSize; g <= gridSize; g += gridStep) {
+        a = project(g, gridY, -gridSize);
+        b = project(g, gridY, gridSize);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+
+        a = project(-gridSize, gridY, g);
+        b = project(gridSize, gridY, g);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      // Central 3D Wireframe BitBox Core Cube
+      var pulse = 1 + Math.sin(pulsePhase) * (state.isGenerating ? 0.14 : 0.05);
+      var baseHalf = (isOrbit ? 54 : 46) * pulse;
+      var ca = Math.cos(cubeAngle), sa = Math.sin(cubeAngle);
+      var cb = Math.cos(cubeAngle * 0.65), sb = Math.sin(cubeAngle * 0.65);
+      var cVerts = [];
+      for (i = 0; i < CUBE_VERTS.length; i++) {
+        var vx = CUBE_VERTS[i][0] * baseHalf;
+        var vy = CUBE_VERTS[i][1] * baseHalf;
+        var vz = CUBE_VERTS[i][2] * baseHalf;
+        var y1 = vy * cb - vz * sb;
+        var z1 = vy * sb + vz * cb;
+        var x2 = vx * ca - z1 * sa;
+        var z2 = vx * sa + z1 * ca;
+        cVerts.push(project(x2, y1, z2));
+      }
+
+      // Soft inner glow circle
+      var coreCenter = project(0, 0, 0);
+      var glowR = Math.max(24, (isOrbit ? 72 : 60) * coreCenter.s * pulse);
+      var grad = ctx.createRadialGradient(coreCenter.x, coreCenter.y, 4, coreCenter.x, coreCenter.y, glowR);
+      if (isDark) {
+        grad.addColorStop(0, state.isGenerating ? "rgba(56, 189, 248, 0.55)" : "rgba(2, 132, 199, 0.35)");
+        grad.addColorStop(1, "rgba(2, 132, 199, 0)");
+      } else {
+        grad.addColorStop(0, state.isGenerating ? "rgba(2, 132, 199, 0.35)" : "rgba(2, 132, 199, 0.18)");
+        grad.addColorStop(1, "rgba(2, 132, 199, 0)");
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(coreCenter.x, coreCenter.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = isDark
+        ? (isOrbit ? "rgba(125, 211, 252, 0.85)" : "rgba(56, 189, 248, 0.30)")
+        : (isOrbit ? "rgba(2, 132, 199, 0.82)" : "rgba(2, 132, 199, 0.28)");
+      ctx.lineWidth = isOrbit ? 1.8 : 1.2;
+      for (i = 0; i < CUBE_EDGES.length; i++) {
+        var e0 = cVerts[CUBE_EDGES[i][0]];
+        var e1 = cVerts[CUBE_EDGES[i][1]];
+        ctx.beginPath();
+        ctx.moveTo(e0.x, e0.y);
+        ctx.lineTo(e1.x, e1.y);
+        ctx.stroke();
+      }
+
+      if (isOrbit) {
+        ctx.font = "bold 12px Arial, Helvetica, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = isDark ? "#f0f9ff" : "#0c4a6e";
+        ctx.fillText("BitBox Core", coreCenter.x, coreCenter.y + 4);
+      }
+
+      // Orbiting LLM & Tool Nodes (depth-sorted back to front)
+      projectedNodes = [];
+      for (i = 0; i < NODES.length; i++) {
+        var nd = NODES[i];
+        var ang = nd.angle + (paused ? 0 : cubeAngle * 0.22);
+        var nx = Math.cos(ang) * nd.radius;
+        var nz = Math.sin(ang) * nd.radius;
+        var ny = nd.y + Math.sin(pulsePhase + i) * 7;
+        var np = project(nx, ny, nz);
+        projectedNodes.push({
+          idx: i,
+          node: nd,
+          x: np.x,
+          y: np.y,
+          s: np.s,
+          z: np.z,
+          r: Math.max(12, 20 * np.s)
+        });
+      }
+      projectedNodes.sort(function (a, b) { return b.z - a.z; });
+
+      for (i = 0; i < projectedNodes.length; i++) {
+        var pn = projectedNodes[i];
+        var active = pn.node.action === "provider" && pn.node.value === state.settings.provider;
+        var isHover = pn.idx === hoveredNode;
+
+        // Beam connecting node to core
+        ctx.beginPath();
+        ctx.moveTo(coreCenter.x, coreCenter.y);
+        ctx.lineTo(pn.x, pn.y);
+        if (active) {
+          ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.85)" : "rgba(2, 132, 199, 0.78)";
+          ctx.lineWidth = 2;
+        } else {
+          ctx.strokeStyle = isDark
+            ? (isOrbit ? "rgba(148, 163, 184, 0.28)" : "rgba(56, 189, 248, 0.08)")
+            : (isOrbit ? "rgba(71, 85, 105, 0.25)" : "rgba(2, 132, 199, 0.08)");
+          ctx.lineWidth = 1;
+        }
+        ctx.stroke();
+
+        // Node orb
+        var nodeAlpha = isOrbit ? 1.0 : 0.28;
+        ctx.save();
+        ctx.globalAlpha = nodeAlpha;
+        var orbR = pn.r * (isHover ? 1.18 : 1.0);
+        ctx.beginPath();
+        ctx.arc(pn.x, pn.y, orbR, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? "#0f172a" : "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = active || isHover ? 2.6 : 1.6;
+        ctx.strokeStyle = active ? "#22c55e" : pn.node.color;
+        ctx.stroke();
+
+        if (isOrbit) {
+          ctx.font = "bold 11px Arial, Helvetica, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a";
+          ctx.fillText(pn.node.label, pn.x, pn.y - 2);
+          ctx.font = "10px Arial, Helvetica, sans-serif";
+          ctx.fillStyle = isDark ? "#94a3b8" : "#475569";
+          ctx.fillText(pn.node.sub, pn.x, pn.y + 11);
+        }
+        ctx.restore();
+      }
+    }
+
+    function loop() {
+      if (!running) return;
+      drawFrame();
+      if (window.requestAnimationFrame) {
+        rafId = window.requestAnimationFrame(loop);
+      } else {
+        rafId = setTimeout(loop, 33);
+      }
+    }
+
+    function startLoop() {
+      if (running) return;
+      running = true;
+      lastTime = new Date().getTime();
+      resize();
+      loop();
+    }
+
+    function stopLoop() {
+      running = false;
+      if (rafId !== null) {
+        if (window.cancelAnimationFrame) {
+          window.cancelAnimationFrame(rafId);
+        } else {
+          clearTimeout(rafId);
+        }
+        rafId = null;
+      }
+    }
+
+    function hitTestNode(mx, my) {
+      var i, pn, dx, dy;
+      for (i = projectedNodes.length - 1; i >= 0; i--) {
+        pn = projectedNodes[i];
+        dx = mx - pn.x;
+        dy = my - pn.y;
+        if (dx * dx + dy * dy <= (pn.r + 12) * (pn.r + 12)) {
+          return pn;
+        }
+      }
+      return null;
+    }
+
+    function activateNode(nd) {
+      if (nd.action === "provider") {
+        var p = PROVIDERS[nd.value];
+        if (p) {
+          state.settings.provider = nd.value;
+          state.settings.baseUrl = p.url;
+          state.settings.model = p.defaultModel;
+          saveSettingsToStorage();
+          updateModelPill();
+          showToast("Selected " + p.name + " (" + p.defaultModel + ")");
+          openSettings();
+        }
+      } else if (nd.action === "bitguide") {
+        updateRamCalculator();
+        $("bitGuideModal").className = "modal-overlay open";
+      } else if (nd.action === "newchat") {
+        createChat("New Chat");
+        setViewMode("3d");
+        $("composerInput").focus();
+      } else if (nd.action === "settings") {
+        openSettings();
+      }
+    }
+
+    // Orbit Drag & Touch
+    function onDown(x, y) {
+      if (state.viewMode !== "orbit") return;
+      dragging = true;
+      dragMoved = false;
+      lastX = x;
+      lastY = y;
+    }
+    function onMove(x, y) {
+      if (state.viewMode === "orbit") {
+        if (dragging) {
+          var dx = x - lastX;
+          var dy = y - lastY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+          targetYaw += dx * 0.009;
+          targetPitch = Math.max(-1.05, Math.min(0.45, targetPitch - dy * 0.007));
+          lastX = x;
+          lastY = y;
+        } else {
+          var hit = hitTestNode(x, y);
+          hoveredNode = hit ? hit.idx : -1;
+          canvas.style.cursor = hit ? "pointer" : "grab";
+        }
+      } else if (state.viewMode === "3d" && !state.settings.liteMode) {
+        var nx = (x / (W || 1)) - 0.5;
+        var ny = (y / (H || 1)) - 0.5;
+        targetPitch = -0.32 + ny * 0.18;
+        targetYaw = targetYaw * 0.995 + nx * 0.015;
+      }
+    }
+    function onUp(x, y) {
+      if (state.viewMode === "orbit" && dragging && !dragMoved) {
+        var hit = hitTestNode(x, y);
+        if (hit) activateNode(hit.node);
+      }
+      dragging = false;
+    }
+
+    canvas.addEventListener("mousedown", function (e) { onDown(e.clientX, e.clientY); });
+    window.addEventListener("mousemove", function (e) { onMove(e.clientX, e.clientY); });
+    window.addEventListener("mouseup", function (e) { onUp(e.clientX, e.clientY); });
+
+    canvas.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches[0]) {
+        onDown(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, false);
+    canvas.addEventListener("touchmove", function (e) {
+      if (state.viewMode === "orbit" && e.touches && e.touches[0]) {
+        if (e.preventDefault) e.preventDefault();
+        onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, false);
+    canvas.addEventListener("touchend", function () {
+      onUp(lastX, lastY);
+    }, false);
+
+    canvas.addEventListener("wheel", function (e) {
+      if (state.viewMode !== "orbit") return;
+      if (e.preventDefault) e.preventDefault();
+      var delta = e.deltaY > 0 ? -0.1 : 0.1;
+      targetZoom = Math.max(0.65, Math.min(1.65, targetZoom + delta));
+    }, false);
+
+    // HUD Controls
+    $("orbitZoomInBtn").onclick = function () {
+      targetZoom = Math.min(1.65, targetZoom + 0.15);
+    };
+    $("orbitZoomOutBtn").onclick = function () {
+      targetZoom = Math.max(0.65, targetZoom - 0.15);
+    };
+    $("orbitResetBtn").onclick = function () {
+      targetYaw = 0.45;
+      targetPitch = -0.32;
+      targetZoom = 1.0;
+    };
+    $("orbitPauseBtn").onclick = function () {
+      paused = !paused;
+      this.textContent = paused ? "Play" : "Pause";
+    };
+
+    window.addEventListener("resize", resize);
+
+    window._bitbox3dUpdate = function (effectiveView) {
+      if (effectiveView === "2d") {
+        stopLoop();
+      } else {
+        targetZoom = effectiveView === "orbit" ? (W < 600 ? 0.85 : 1.08) : 0.92;
+        startLoop();
+      }
+    };
+  }
+
   /* Boot */
   function init() {
     loadState();
+    var savedView = safeStorageGet(STORAGE_VIEW);
+    if (savedView === "3d" || savedView === "2d") {
+      state.viewMode = savedView;
+    }
+    init3DWorkspace();
     applyThemeAndMode();
     bindEvents();
     renderChatList();

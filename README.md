@@ -12,6 +12,10 @@ Everything works directly from **`index.html`** with **zero external CDN, font, 
 
 ## Features
 
+- **3D Workspace (Zero WebGL / Zero External Libraries)** — pure HTML5 2D-canvas 3D perspective engine with a top-bar switcher:
+  - **3D** *(default)*: Floating layered chat workspace over an animated 3D grid, starfield, orbiting wireframe BitBox Core (pulses faster while generating), and mouse parallax.
+  - **Orbit**: Full-screen interactive 3D scene — drag/touch to orbit 360°, scroll/buttons to zoom, and click glowing orbiting nodes (**OpenRouter**, **Groq**, **Gemini**, **Ollama**, **llama.cpp**, **Bit Lab**, **New Chat**, **Settings**).
+  - **2D**: Flat zero-overhead mode (stops the 3D render loop completely for max speed/battery on very old Windows 7 32-bit laptops and outdated phones).
 - **Zero-install single HTML file** — double-click `index.html` to run offline (even via `file://`).
 - **Legacy-browser safe (ES5 JavaScript + fallback CSS)** — automatic `fetch` streaming with `XMLHttpRequest` fallback for older browsers.
 - **Lite Mode** — disables animations/shadows for smooth performance on low-RAM Win7 32-bit laptops and old phones.
