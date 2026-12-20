@@ -1228,6 +1228,72 @@
     border: 1px solid rgba(2, 132, 199, 0.3);
     color: #0369a1;
   }
+
+  /* 3D Depth Polish Across All Workspace Elements */
+  body.view-3d .modal-card,
+  body.view-orbit .modal-card {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(56, 189, 248, 0.18);
+  }
+  body.theme-light.view-3d .modal-card,
+  body.theme-light.view-orbit .modal-card {
+    box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(2, 132, 199, 0.20);
+  }
+  body.view-3d .composer-box {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  }
+  body.theme-light.view-3d .composer-box {
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  }
+  body.view-3d .btn-primary {
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.36);
+  }
+  body.view-3d .chat-item {
+    -webkit-transition: transform 0.14s ease, background-color 0.14s ease;
+    transition: transform 0.14s ease, background-color 0.14s ease;
+  }
+  body.view-3d .chat-item:hover {
+    -webkit-transform: translateX(3px);
+    transform: translateX(3px);
+  }
+  .bit3d-wrap {
+    margin-top: 10px;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+  }
+  body.theme-dark .bit3d-wrap {
+    background-color: #060b16;
+    border: 1px solid #263244;
+  }
+  body.theme-light .bit3d-wrap {
+    background-color: #edf3fa;
+    border: 1px solid #cbd5e1;
+  }
+  #bit3dCanvas {
+    width: 100%;
+    max-width: 420px;
+    height: 170px;
+    display: block;
+    margin: 0 auto;
+  }
+  .orbit-launch-card {
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+  .orbit-launch-card button {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
 </style>
 </head>
 <body class="theme-dark view-3d">
@@ -1263,6 +1329,13 @@
     <div id="chatList" class="chat-list"></div>
 
     <div class="sidebar-foot divider">
+      <div class="orbit-launch-card surface">
+        <div>
+          <div style="font-weight:700;">3D Orbit Stage</div>
+          <div class="muted" style="font-size:10px;">Spatial LLM hub</div>
+        </div>
+        <button id="openOrbitSideBtn" type="button" class="btn-primary">Launch</button>
+      </div>
       <button id="openBitGuideSide" class="sidebar-foot-btn btn-ghost">&#9881; Bit-Size &amp; RAM Guide</button>
       <button id="openSettingsSide" class="sidebar-foot-btn btn-ghost">&#9889; Providers &amp; Settings</button>
       <button id="installAppBtn" class="sidebar-foot-btn btn-ghost hidden">&#8681; Install App (PWA)</button>
@@ -1462,6 +1535,10 @@
         </div>
         <div id="calcResult" class="calc-result"></div>
         <div id="calcBadges" style="margin-top:6px;"></div>
+        <div class="bit3d-wrap">
+          <canvas id="bit3dCanvas" width="420" height="170" aria-label="3D Memory Footprint Visualizer"></canvas>
+          <div id="bit3dCaption" class="muted" style="font-size:11px;margin-top:2px;">3D Quantized Memory Cube</div>
+        </div>
       </div>
 
       <h3 style="font-size:14px; margin:12px 0 6px 0;">Quantization Cheat Sheet</h3>
@@ -1667,7 +1744,6 @@
     }
   };
 
-  var STORAGE_ACTIVE = "bitbox_active_v1";
   var STORAGE_VIEW = "bitbox_view_v1";
 
   var DEFAULT_SETTINGS = {
@@ -2908,19 +2984,33 @@
     }
 
     $("calcBadges").innerHTML = phoneBadge + win7Badge + pcBadge;
+    if (window._bit3dUpdateModel) {
+      window._bit3dUpdateModel(params, bits, totalGb);
+    }
   }
 
-  /* Export / Import */
+  /* Export / Import (with legacy webkitURL & data URI fallback) */
   function downloadFile(filename, content, mime) {
-    var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    var safeMime = mime || "text/plain;charset=utf-8";
+    var urlApi = window.URL || window.webkitURL;
+    if (window.Blob && urlApi && urlApi.createObjectURL) {
+      var blob = new Blob([content], { type: safeMime });
+      var url = urlApi.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { urlApi.revokeObjectURL(url); }, 1000);
+      return;
+    }
+    var dataA = document.createElement("a");
+    dataA.href = "data:" + safeMime + "," + encodeURIComponent(content);
+    dataA.download = filename;
+    document.body.appendChild(dataA);
+    dataA.click();
+    document.body.removeChild(dataA);
   }
 
   function exportAllJson() {
@@ -3066,9 +3156,11 @@
       closeSidebar();
       updateRamCalculator();
       $("bitGuideModal").className = "modal-overlay open";
+      if (window._bit3dStart) window._bit3dStart();
     }
     function closeBitGuide() {
       $("bitGuideModal").className = "modal-overlay";
+      if (window._bit3dStop) window._bit3dStop();
     }
     $("openBitGuideTop").onclick = openBitGuide;
     $("openBitGuideSide").onclick = openBitGuide;
@@ -3149,6 +3241,7 @@
     $("viewOrbitBtn").onclick = function () { setViewMode("orbit"); };
     $("view2dBtn").onclick = function () { setViewMode("2d"); };
     $("orbitExitBtn").onclick = function () { setViewMode("3d"); };
+    $("openOrbitSideBtn").onclick = function () { setViewMode("orbit"); };
 
     // PWA Install Prompt
     window.addEventListener("beforeinstallprompt", function (e) {
@@ -3365,6 +3458,27 @@
         ctx.stroke();
       }
 
+      // Dual 3D Tilted Orbital Energy Rings around BitBox Core
+      var rSeg, rIdx, rp, ringRadius, ringAngle, rx0, ry0, rz0;
+      for (rIdx = 0; rIdx < 2; rIdx++) {
+        ringRadius = rIdx === 0 ? (isOrbit ? 96 : 78) : (isOrbit ? 122 : 98);
+        ctx.beginPath();
+        for (rSeg = 0; rSeg <= 48; rSeg++) {
+          ringAngle = (rSeg / 48) * Math.PI * 2 + cubeAngle * (rIdx === 0 ? 0.5 : -0.35);
+          rx0 = Math.cos(ringAngle) * ringRadius;
+          rz0 = Math.sin(ringAngle) * ringRadius;
+          ry0 = Math.sin(ringAngle + rIdx * 1.4) * (rIdx === 0 ? 28 : -36);
+          rp = project(rx0, ry0, rz0);
+          if (rSeg === 0) ctx.moveTo(rp.x, rp.y);
+          else ctx.lineTo(rp.x, rp.y);
+        }
+        ctx.strokeStyle = isDark
+          ? (state.isGenerating ? "rgba(56, 189, 248, 0.55)" : (isOrbit ? "rgba(56, 189, 248, 0.28)" : "rgba(56, 189, 248, 0.14)"))
+          : (state.isGenerating ? "rgba(2, 132, 199, 0.48)" : (isOrbit ? "rgba(2, 132, 199, 0.24)" : "rgba(2, 132, 199, 0.12)"));
+        ctx.lineWidth = state.isGenerating ? 1.8 : 1.1;
+        ctx.stroke();
+      }
+
       if (isOrbit) {
         ctx.font = "bold 12px Arial, Helvetica, sans-serif";
         ctx.textAlign = "center";
@@ -3497,6 +3611,7 @@
       } else if (nd.action === "bitguide") {
         updateRamCalculator();
         $("bitGuideModal").className = "modal-overlay open";
+        if (window._bit3dStart) window._bit3dStart();
       } else if (nd.action === "newchat") {
         createChat("New Chat");
         setViewMode("3d");
@@ -3599,6 +3714,133 @@
     };
   }
 
+  /* 3D Quantized Memory Cube Visualizer inside Bit Guide Modal */
+  function initBit3DVisualizer() {
+    var canvas = $("bit3dCanvas");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var curParams = 1.5, curBits = 4.5, curTotal = 1.5;
+    var rot = 0.6, timer = null, active = false;
+
+    function projectPt(x, y, z, w, h) {
+      var cy = Math.cos(rot), sy = Math.sin(rot);
+      var cp = Math.cos(-0.42), sp = Math.sin(-0.42);
+      var rx = x * cy - z * sy;
+      var rz = x * sy + z * cy;
+      var ry = y * cp - rz * sp;
+      var rz2 = y * sp + rz * cp;
+      var s = 260 / (300 + rz2);
+      return { x: w * 0.5 + rx * s, y: h * 0.54 + ry * s };
+    }
+
+    function drawBox(cx, cy, cz, hw, hh, hd, fill, stroke, w, h) {
+      var v = [
+        projectPt(cx - hw, cy - hh, cz - hd, w, h),
+        projectPt(cx + hw, cy - hh, cz - hd, w, h),
+        projectPt(cx + hw, cy + hh, cz - hd, w, h),
+        projectPt(cx - hw, cy + hh, cz - hd, w, h),
+        projectPt(cx - hw, cy - hh, cz + hd, w, h),
+        projectPt(cx + hw, cy - hh, cz + hd, w, h),
+        projectPt(cx + hw, cy + hh, cz + hd, w, h),
+        projectPt(cx - hw, cy + hh, cz + hd, w, h)
+      ];
+      var edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      var faces = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6]];
+      var i, f;
+      ctx.fillStyle = fill;
+      for (i = 0; i < faces.length; i++) {
+        f = faces[i];
+        ctx.beginPath();
+        ctx.moveTo(v[f[0]].x, v[f[0]].y);
+        ctx.lineTo(v[f[1]].x, v[f[1]].y);
+        ctx.lineTo(v[f[2]].x, v[f[2]].y);
+        ctx.lineTo(v[f[3]].x, v[f[3]].y);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.2;
+      for (i = 0; i < edges.length; i++) {
+        ctx.beginPath();
+        ctx.moveTo(v[edges[i][0]].x, v[edges[i][0]].y);
+        ctx.lineTo(v[edges[i][1]].x, v[edges[i][1]].y);
+        ctx.stroke();
+      }
+    }
+
+    function render() {
+      var w = canvas.width, h = canvas.height;
+      var isDark = state.theme === "dark";
+      ctx.fillStyle = isDark ? "#060b16" : "#edf3fa";
+      ctx.fillRect(0, 0, w, h);
+
+      var layers = Math.max(1, Math.min(6, Math.round(curBits / 2.6)));
+      var sizeScale = Math.max(0.55, Math.min(1.45, 0.55 + Math.log(curParams + 1) / Math.log(72) * 0.9));
+      var hw = 38 * sizeScale;
+      var hd = 38 * sizeScale;
+      var layerH = 8 + (sizeScale * 2);
+      var totalH = layers * (layerH + 4);
+      var baseColor, strokeColor;
+      if (curTotal <= 1.6) {
+        baseColor = isDark ? "rgba(34, 197, 94, 0.16)" : "rgba(22, 163, 74, 0.16)";
+        strokeColor = isDark ? "#4ade80" : "#15803d";
+      } else if (curTotal <= 2.1) {
+        baseColor = isDark ? "rgba(250, 204, 21, 0.16)" : "rgba(217, 119, 6, 0.16)";
+        strokeColor = isDark ? "#facc15" : "#b45309";
+      } else {
+        baseColor = isDark ? "rgba(248, 113, 113, 0.16)" : "rgba(220, 38, 38, 0.14)";
+        strokeColor = isDark ? "#f87171" : "#b91c1c";
+      }
+
+      var li, cy;
+      for (li = 0; li < layers; li++) {
+        cy = (totalH * 0.5) - li * (layerH + 4) - layerH * 0.5;
+        drawBox(0, cy, 0, hw, layerH * 0.5, hd, baseColor, strokeColor, w, h);
+      }
+
+      // Outer 2 GB Win7 32-bit reference cage
+      drawBox(0, 0, 0, 56, 36, 56, "rgba(56, 189, 248, 0.02)", isDark ? "rgba(56, 189, 248, 0.35)" : "rgba(2, 132, 199, 0.38)", w, h);
+
+      var cap = $("bit3dCaption");
+      if (cap) {
+        cap.textContent = curParams + "B @ " + curBits + "-bit (" + layers + " layer" + (layers > 1 ? "s" : "") + ") vs. blue 2 GB Win7 32-bit cage";
+      }
+      rot += 0.02;
+    }
+
+    function step() {
+      if (!active) return;
+      render();
+      if (window.requestAnimationFrame) {
+        timer = window.requestAnimationFrame(step);
+      } else {
+        timer = setTimeout(step, 40);
+      }
+    }
+
+    window._bit3dUpdateModel = function (params, bits, totalGb) {
+      curParams = params;
+      curBits = bits;
+      curTotal = totalGb;
+      if (active) render();
+    };
+    window._bit3dStart = function () {
+      if (active) return;
+      active = true;
+      step();
+    };
+    window._bit3dStop = function () {
+      active = false;
+      if (timer !== null) {
+        if (window.cancelAnimationFrame) window.cancelAnimationFrame(timer);
+        else clearTimeout(timer);
+        timer = null;
+      }
+    };
+  }
+
   /* Boot */
   function init() {
     loadState();
@@ -3607,6 +3849,7 @@
       state.viewMode = savedView;
     }
     init3DWorkspace();
+    initBit3DVisualizer();
     applyThemeAndMode();
     bindEvents();
     renderChatList();

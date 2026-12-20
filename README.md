@@ -1,76 +1,114 @@
-# BitBox AI — Universal Lightweight LLM Hub
+# BitBox AI — Universal 3D LLM Workspace
 
-A **single-file, zero-install** responsive LLM interface designed to run smoothly on:
+![CI](https://github.com/bs21082010/llms/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-0284c7.svg)
+![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-22c55e.svg)
+![Runtime: ES5 Legacy-Safe](https://img.shields.io/badge/JS-ES5%20Legacy--Safe-f59e0b.svg)
+![PWA: Ready](https://img.shields.io/badge/PWA-Installable-38bdf8.svg)
 
-- **Windows 7 (32-bit)** laptops (low RAM, older browsers)
-- **Outdated Android phones** (installable like an `.apk` via PWA)
-- **Modern desktops & big screens** (clean wide reading layout)
+A **zero-install, single-file, interactive 3D LLM Workspace** engineered to run smoothly across **Windows 7 (32-bit)** laptops, **outdated Android phones** (installable like an `.apk` via PWA), and **modern desktop monitors**.
 
-Everything works directly from **`index.html`** with **zero external CDN, font, or framework dependencies**.
+Everything lives in **`index.html`** with **zero external CDNs, fonts, WebGL drivers, or build steps**.
 
 ---
 
-## Features
+## Key Capabilities
 
-- **3D Workspace (Zero WebGL / Zero External Libraries)** — pure HTML5 2D-canvas 3D perspective engine with a top-bar switcher:
-  - **3D** *(default)*: Floating layered chat workspace over an animated 3D grid, starfield, orbiting wireframe BitBox Core (pulses faster while generating), and mouse parallax.
-  - **Orbit**: Full-screen interactive 3D scene — drag/touch to orbit 360°, scroll/buttons to zoom, and click glowing orbiting nodes (**OpenRouter**, **Groq**, **Gemini**, **Ollama**, **llama.cpp**, **Bit Lab**, **New Chat**, **Settings**).
-  - **2D**: Flat zero-overhead mode (stops the 3D render loop completely for max speed/battery on very old Windows 7 32-bit laptops and outdated phones).
-- **Zero-install single HTML file** — double-click `index.html` to run offline (even via `file://`).
-- **Legacy-browser safe (ES5 JavaScript + fallback CSS)** — automatic `fetch` streaming with `XMLHttpRequest` fallback for older browsers.
-- **Lite Mode** — disables animations/shadows for smooth performance on low-RAM Win7 32-bit laptops and old phones.
-- **Multi-Provider "All LLMs" Support**:
-  - **Demo Mode** (built-in offline helper — no API key needed)
-  - **OpenRouter** (100+ modern & free models: Llama, DeepSeek, Qwen, Gemma, Claude, GPT)
-  - **Groq** (ultra-fast free tier)
-  - **Google Gemini** (native API)
-  - **OpenAI** (GPT models)
-  - **Hugging Face Router** (open & quantized models)
-  - **Local Ollama** (`http://127.0.0.1:11434`)
-  - **Local llama.cpp / BitNet / LM Studio** (`http://127.0.0.1:8080`)
-  - **Custom OpenAI-Compatible** endpoints
-- **Bit-Size Quantization & RAM Calculator** — interactive tool comparing `1.58-bit`, `2-bit`, `3-bit`, `4-bit`, `5-bit`, `8-bit`, and `16-bit` models across `0.5B`–`70B` parameters against old phone, Windows 7 32-bit (~2 GB per-process limit), and modern PC limits.
-- **Chat Management** — multiple saved conversations, search, rename, delete, text/code file attachments (up to 200 KB), Dark/Light theme, Export/Import JSON, and Export Markdown.
-- **Privacy First** — API keys stay in your browser (with a toggle for session-only memory vs `localStorage`).
+| Area | Details |
+| ---- | ------- |
+| **3D Workspace Engine** | Pure HTML5 2D-canvas 3D projection (zero WebGL / zero Three.js): perspective floor grid, depth-sorted starfield, pulsing wireframe BitBox Core, dual orbital energy rings, and 8 clickable LLM station nodes. |
+| **View Mode Switcher** | **`3D`** (floating layered chat studio) &bull; **`Orbit`** (interactive 360° camera + clickable nodes) &bull; **`2D`** (stops render loop completely for 0% idle CPU/GPU usage). |
+| **3D Bit-Size Memory Cube** | Interactive 3D voxel stack inside the **Bit-Size & RAM Guide** comparing `0.5B–70B` models at `1.58-bit` to `16-bit` against a **2 GB Windows 7 32-bit reference cage**. |
+| **Universal LLM Hub** | Built-in **Demo Mode** (offline), **OpenRouter**, **Groq**, **Google Gemini** (native API), **OpenAI**, **Hugging Face Router**, **Local Ollama**, **Local `llama.cpp` / BitNet / LM Studio**, and any **Custom OpenAI-Compatible** endpoint. |
+| **Legacy-Safe Networking** | Live SSE token streaming (`fetch` + `ReadableStream`) with automatic **`XMLHttpRequest` fallback** for older browsers, plus mixed-content detection. |
+| **Chat & Data Tools** | Multi-chat sidebar (search, rename, delete), XSS-safe Markdown + code copy, text/code attachments (≤ 200 KB), Dark/Light themes, Export/Import JSON, Export Markdown, and `localStorage` vs session-only API key storage. |
 
 ---
 
 ## Quick Start
 
-### 1. Windows 7 32-bit / Desktop (Zero Install)
+### 1. Windows 7 32-bit & Desktop (Offline / Zero Install)
 1. Download or clone this repository.
-2. Double-click **`index.html`** to open it in your browser.
-3. Click **Settings** to connect OpenRouter, Groq, Gemini, OpenAI, or a local model server (or try **Demo Mode** immediately).
-4. Optional: turn on **Lite Mode** in Settings if your laptop is low on RAM.
+2. Double-click **`index.html`** to open directly in your browser (works over `file://`).
+3. Click **Settings** (or switch to **Orbit** and click any glowing node) to connect a cloud or local LLM.
+4. For very low-RAM machines, switch to **`2D`** in the top bar or check **Lite Mode** in Settings.
 
 ### 2. Android Phone (Install Like an `.apk`)
-- **Deploy on Coolify:** Create a new **Public Repository** resource in Coolify pointing to `https://github.com/bs21082010/llms` (branch `main`), set **Build Pack** to **Dockerfile** (port `80`, healthcheck `/health`) — or **Static** (publish directory `/`) — and click **Deploy**.
-- **Deploy on Vercel (1-click):** [Deploy `bs21082010/llms` on Vercel](https://vercel.com/new/import?s=https://github.com/bs21082010/llms) — no build command needed; Vercel serves `index.html` automatically with PWA headers from `vercel.json`.
-- **Or enable GitHub Pages:** **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**.
-- Open your live URL in Chrome or Firefox on your phone and tap **Menu → Add to Home screen** (or **Install App** in the sidebar) to launch BitBox AI full-screen like a tiny `.apk`.
+Host the repo via any platform below, open your live HTTPS URL in Chrome/Firefox, and tap **Menu → Add to Home screen** (or **Install App** in the sidebar).
+
+### 3. Cloud / Self-Hosted Deployment
+
+| Platform | Setup |
+| -------- | ----- |
+| **Vercel (1-click)** | [Deploy `bs21082010/llms` on Vercel](https://vercel.com/new/import?s=https://github.com/bs21082010/llms) — zero build command; uses `vercel.json` for PWA & security headers. |
+| **Coolify / Docker** | Add `https://github.com/bs21082010/llms` (`main`), **Build Pack:** `Dockerfile`, **Port:** `80`, **Health Check:** `/health` (uses `nginx:alpine` + `nginx.conf`). |
+| **GitHub Pages** | **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `(root)` → Save**. |
 
 ---
 
 ## Running Tiny Local ("Bit-Size") Models
 
-Because Windows 7 32-bit limits a single app to roughly **2 GB RAM**, local models should be small quantized builds (`0.5B–1.5B`, `Q2_K`/`Q4_K_M`, or `BitNet 1.58-bit`).
+Because **Windows 7 32-bit** limits any single process to roughly **2 GB RAM**, local models should be small quantized builds (`0.5B–1.5B`, `Q2_K`/`Q4_K_M`, or `BitNet 1.58-bit`). Use the in-app **Bit Guide** to visualize memory fit in 3D.
 
-### llama.cpp (Windows / Linux / Android Termux)
 ```bash
+# llama.cpp (Windows / Linux / Android Termux)
 llama-server -m qwen2.5-0.5b-instruct-q4_k_m.gguf -c 2048 --host 127.0.0.1 --port 8080
-```
-Then choose **Local llama.cpp / BitNet** in BitBox AI **Settings**.
 
-### Ollama (Same PC or Another PC on Your Wi-Fi)
-```bash
+# Ollama (local PC or LAN host)
 OLLAMA_ORIGINS=* ollama serve
 ollama run qwen2.5:0.5b
 ```
-Then choose **Local Ollama** in BitBox AI **Settings**.
 
-> **Note:** If you open BitBox AI from an `https://` GitHub Pages URL, browsers block `http://127.0.0.1` calls (mixed content). For local servers, open the local `index.html` file directly from disk.
+> **Mixed-Content Note:** When opened over `https://` (Vercel / GitHub Pages), browsers block `http://127.0.0.1` calls. Open your local `index.html` directly from disk when connecting to local inference servers.
 
 ---
+
+## Project Structure
+
+```text
+.
+├── .github/workflows/ci.yml   # Automated CI (syntax, ES5, integrity tests)
+├── docs/ARCHITECTURE.md       # System diagram & engineering decisions
+├── tests/smoke.test.js        # Zero-dependency automated verification suite
+├── index.html                 # Single-file 3D Workspace app (HTML/CSS/ES5 JS)
+├── manifest.json              # PWA web app manifest
+├── sw.js                      # Offline-first service worker
+├── icon.svg                   # Scalable vector app icon
+├── vercel.json                # Vercel headers & MIME configuration
+├── Dockerfile                 # Minimal nginx:alpine container with /health
+├── nginx.conf                 # Production static server & security headers
+├── .dockerignore              # Clean Docker build context
+├── .editorconfig              # Formatting conventions
+├── .gitignore                 # Repository ignore rules
+├── CHANGELOG.md               # Semantic version release history
+├── CONTRIBUTING.md            # Standards & local verification instructions
+├── SECURITY.md                # Client-side security model & reporting
+├── LICENSE                    # MIT License
+└── README.md                  # Project overview
+```
+
+---
+
+## Verification & Testing
+
+Run the automated test suite locally (requires Node.js 16+, zero `npm install`):
+
+```bash
+node --check sw.js
+node --check tests/smoke.test.js
+node tests/smoke.test.js
+```
+
+The suite verifies file integrity, `manifest.json` & `vercel.json` schemas, `nginx.conf` brace balance, `Dockerfile` structure, HTML/JS ID consistency, duplicate variable checks, zero external CDN leaks, JS syntax parsing, and strict **ES5 compatibility**.
+
+---
+
+## Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
 
 ## License
 
