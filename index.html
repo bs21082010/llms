@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="BitBox AI - Zero-install lightweight LLM interface for Windows 7 32-bit, outdated phones, and big screens.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BitBox AI">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>BitBox AI &mdash; Universal LLM Hub</title>
+<style>
+  /* Base Reset (legacy-safe, no modern-only CSS) */
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  button, input, textarea, select {
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: inherit;
+  }
+  a {
+    text-decoration: none;
+  }
+
+  /* Dark Theme (Default) */
+  body.theme-dark {
+    background-color: #0b1120;
+    color: #e2e8f0;
+  }
+  body.theme-dark .sidebar {
+    background-color: #111827;
+    border-right: 1px solid #1f2937;
+  }
+  body.theme-dark .topbar {
+    background-color: #0f172a;
+    border-bottom: 1px solid #1f2937;
+  }
+  body.theme-dark .panel,
+  body.theme-dark .modal-card {
+    background-color: #111827;
+    border: 1px solid #263244;
+    color: #e2e8f0;
+  }
+  body.theme-dark .surface {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+  }
+  body.theme-dark .input-ctrl {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #f1f5f9;
+  }
+  body.theme-dark .input-ctrl:focus {
+    border-color: #38bdf8;
+  }
+  body.theme-dark .btn-ghost:hover {
+    background-color: #1e293b;
+  }
+  body.theme-dark .btn-primary {
+    background-color: #0284c7;
+    color: #ffffff;
+  }
+  body.theme-dark .btn-primary:hover {
+    background-color: #0369a1;
+  }
+  body.theme-dark .btn-secondary {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+  }
+  body.theme-dark .btn-secondary:hover {
+    background-color: #273549;
+  }
+  body.theme-dark .btn-danger {
+    background-color: #7f1d1d;
+    color: #fecaca;
+  }
+  body.theme-dark .muted {
+    color: #94a3b8;
+  }
+  body.theme-dark .chat-item:hover {
+    background-color: #1f2937;
+  }
+  body.theme-dark .chat-item.active {
+    background-color: #1e293b;
+    border-left: 3px solid #38bdf8;
+  }
+  body.theme-dark .msg-user .msg-bubble {
+    background-color: #0369a1;
+    color: #f8fafc;
+  }
+  body.theme-dark .msg-assistant .msg-bubble {
+    background-color: #162032;
+    border: 1px solid #263244;
+    color: #e2e8f0;
+  }
+  body.theme-dark .msg-system .msg-bubble {
+    background-color: #1e1b4b;
+    border: 1px solid #3730a3;
+    color: #c7d2fe;
+  }
+  body.theme-dark .composer-wrap {
+    background-color: #0f172a;
+    border-top: 1px solid #1f2937;
+  }
+  body.theme-dark .composer-box {
+    background-color: #162032;
+    border: 1px solid #334155;
+  }
+  body.theme-dark .composer-box:focus-within {
+    border-color: #38bdf8;
+  }
+  body.theme-dark .code-wrap {
+    background-color: #090e1a;
+    border: 1px solid #263244;
+  }
+  body.theme-dark .code-head {
+    background-color: #162032;
+    border-bottom: 1px solid #263244;
+    color: #94a3b8;
+  }
+  body.theme-dark .inline-code {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #7dd3fc;
+  }
+  body.theme-dark .chip {
+    background-color: #162032;
+    border: 1px solid #2d3c52;
+    color: #cbd5e1;
+  }
+  body.theme-dark .chip:hover {
+    border-color: #38bdf8;
+    color: #f8fafc;
+  }
+  body.theme-dark .divider {
+    border-top: 1px solid #1f2937;
+  }
+  body.theme-dark .modal-head {
+    border-bottom: 1px solid #263244;
+  }
+  body.theme-dark table.bit-table th {
+    background-color: #1e293b;
+    color: #cbd5e1;
+  }
+  body.theme-dark table.bit-table td,
+  body.theme-dark table.bit-table th {
+    border: 1px solid #263244;
+  }
+  body.theme-dark a {
+    color: #38bdf8;
+  }
+  body.theme-dark .toast {
+    background-color: #1e293b;
+    border: 1px solid #38bdf8;
+    color: #f8fafc;
+  }
+
+  /* Light Theme */
+  body.theme-light {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  body.theme-light .sidebar {
+    background-color: #f1f5f9;
+    border-right: 1px solid #cbd5e1;
+  }
+  body.theme-light .topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  body.theme-light .panel,
+  body.theme-light .modal-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+  }
+  body.theme-light .surface {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+  }
+  body.theme-light .input-ctrl {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+  }
+  body.theme-light .input-ctrl:focus {
+    border-color: #0284c7;
+  }
+  body.theme-light .btn-ghost:hover {
+    background-color: #e2e8f0;
+  }
+  body.theme-light .btn-primary {
+    background-color: #0284c7;
+    color: #ffffff;
+  }
+  body.theme-light .btn-primary:hover {
+    background-color: #0369a1;
+  }
+  body.theme-light .btn-secondary {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+  }
+  body.theme-light .btn-secondary:hover {
+    background-color: #e2e8f0;
+  }
+  body.theme-light .btn-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+  body.theme-light .muted {
+    color: #475569;
+  }
+  body.theme-light .chat-item:hover {
+    background-color: #e2e8f0;
+  }
+  body.theme-light .chat-item.active {
+    background-color: #e0f2fe;
+    border-left: 3px solid #0284c7;
+  }
+  body.theme-light .msg-user .msg-bubble {
+    background-color: #0284c7;
+    color: #ffffff;
+  }
+  body.theme-light .msg-assistant .msg-bubble {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+  }
+  body.theme-light .msg-system .msg-bubble {
+    background-color: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #3730a3;
+  }
+  body.theme-light .composer-wrap {
+    background-color: #ffffff;
+    border-top: 1px solid #cbd5e1;
+  }
+  body.theme-light .composer-box {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+  }
+  body.theme-light .composer-box:focus-within {
+    border-color: #0284c7;
+  }
+  body.theme-light .code-wrap {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+  }
+  body.theme-light .code-head {
+    background-color: #e2e8f0;
+    border-bottom: 1px solid #cbd5e1;
+    color: #334155;
+  }
+  body.theme-light .inline-code {
+    background-color: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    color: #0369a1;
+  }
+  body.theme-light .chip {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+  }
+  body.theme-light .chip:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+  }
+  body.theme-light .divider {
+    border-top: 1px solid #cbd5e1;
+  }
+  body.theme-light .modal-head {
+    border-bottom: 1px solid #cbd5e1;
+  }
+  body.theme-light table.bit-table th {
+    background-color: #e2e8f0;
+    color: #0f172a;
+  }
+  body.theme-light table.bit-table td,
+  body.theme-light table.bit-table th {
+    border: 1px solid #cbd5e1;
+  }
+  body.theme-light a {
+    color: #0284c7;
+  }
+  body.theme-light .toast {
+    background-color: #0f172a;
+    border: 1px solid #0284c7;
+    color: #ffffff;
+  }
+
+  /* Layout */
+  .app-shell {
+    display: -webkit-flex;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .sidebar {
+    width: 265px;
+    min-width: 265px;
+    height: 100%;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    z-index: 40;
+    -webkit-transition: transform 0.2s ease;
+    transition: transform 0.2s ease;
+  }
+  .sidebar-head {
+    padding: 12px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+  .brand {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+  }
+  .brand-badge {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 7px;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+  .sidebar-actions {
+    padding: 0 12px 10px 12px;
+  }
+  .new-chat-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+  .search-wrap {
+    padding: 0 12px 8px 12px;
+  }
+  .input-ctrl {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 7px;
+  }
+  .chat-list {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 8px;
+  }
+  .chat-item {
+    padding: 9px 10px;
+    border-radius: 7px;
+    margin-bottom: 3px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+  }
+  .chat-item-title {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    padding-right: 6px;
+  }
+  .chat-item-btns {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    opacity: 0.7;
+  }
+  .chat-item-btns button {
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .sidebar-foot {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .sidebar-foot-btn {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 7px;
+    margin-bottom: 4px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    font-size: 13px;
+  }
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 35;
+  }
+
+  /* Main Area */
+  .main-area {
+    -webkit-flex: 1;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+  }
+  .topbar {
+    min-height: 52px;
+    padding: 6px 12px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+  .topbar-left, .topbar-right {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+  .icon-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 7px;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .menu-toggle {
+    display: none;
+    margin-right: 6px;
+  }
+  .model-pill {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    background-color: #22c55e;
+    vertical-align: middle;
+  }
+  .status-dot.demo {
+    background-color: #f59e0b;
+  }
+
+  /* Messages */
+  .messages-scroll {
+    -webkit-flex: 1;
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .messages-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 36px 12px 24px 12px;
+  }
+  .empty-logo {
+    width: 56px;
+    height: 56px;
+    line-height: 56px;
+    margin: 0 auto 14px auto;
+    border-radius: 14px;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .empty-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+  .empty-sub {
+    max-width: 520px;
+    margin: 0 auto 18px auto;
+    font-size: 13px;
+  }
+  .badge-row {
+    margin-bottom: 20px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 3px;
+  }
+  .badge-ok { background-color: #064e3b; color: #a7f3d0; }
+  .badge-warn { background-color: #78350f; color: #fde68a; }
+  .badge-bad { background-color: #7f1d1d; color: #fecaca; }
+  .badge-info { background-color: #0c4a6e; color: #bae6fd; }
+  body.theme-light .badge-ok { background-color: #d1fae5; color: #065f46; }
+  body.theme-light .badge-warn { background-color: #fef3c7; color: #92400e; }
+  body.theme-light .badge-bad { background-color: #fee2e2; color: #991b1b; }
+  body.theme-light .badge-info { background-color: #e0f2fe; color: #075985; }
+
+  .chip-grid {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .chip {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 10px;
+    margin: 5px;
+    font-size: 13px;
+    text-align: left;
+    max-width: 300px;
+  }
+
+  .msg {
+    margin-bottom: 14px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+  }
+  .msg-user {
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+  }
+  .msg-assistant, .msg-system {
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+  }
+  .msg-meta {
+    font-size: 11px;
+    margin-bottom: 4px;
+    padding: 0 4px;
+  }
+  .msg-bubble {
+    max-width: 88%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .msg-user .msg-bubble {
+    border-bottom-right-radius: 3px;
+    white-space: pre-wrap;
+  }
+  .msg-assistant .msg-bubble {
+    border-bottom-left-radius: 3px;
+    width: auto;
+    max-width: 94%;
+  }
+  .msg-actions {
+    margin-top: 4px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+  .msg-actions button {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+  .md-body p {
+    margin: 0 0 8px 0;
+  }
+  .md-body p:last-child {
+    margin-bottom: 0;
+  }
+  .md-body h1, .md-body h2, .md-body h3 {
+    margin: 10px 0 6px 0;
+    line-height: 1.3;
+  }
+  .md-body h1 { font-size: 18px; }
+  .md-body h2 { font-size: 16px; }
+  .md-body h3 { font-size: 14px; }
+  .md-body ul, .md-body ol {
+    margin: 6px 0 8px 0;
+    padding-left: 20px;
+  }
+  .md-body li {
+    margin-bottom: 3px;
+  }
+  .code-wrap {
+    margin: 8px 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .code-head {
+    padding: 5px 10px;
+    font-size: 11px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+  .code-head button {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .code-wrap pre {
+    margin: 0;
+    padding: 10px;
+    overflow-x: auto;
+    font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .inline-code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
+    font-size: 12.5px;
+  }
+  .typing-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    background-color: #38bdf8;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  /* Composer */
+  .composer-wrap {
+    padding: 10px 12px 12px 12px;
+  }
+  .composer-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .attach-bar {
+    display: none;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .attach-pill {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+  .attach-pill button {
+    margin-left: 6px;
+    font-weight: 700;
+    padding: 0 3px;
+  }
+  .composer-box {
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+  }
+  .composer-input {
+    -webkit-flex: 1;
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: inherit;
+    resize: none;
+    min-height: 24px;
+    max-height: 150px;
+    line-height: 1.45;
+    padding: 4px 6px;
+  }
+  .composer-btns {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    margin-left: 6px;
+  }
+  .send-btn {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 0 12px;
+    font-size: 13px;
+    margin-left: 4px;
+  }
+  .composer-hint {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 5px;
+    padding: 0 4px;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 100;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 620px;
+    border-radius: 12px;
+    margin: 20px auto;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 16px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+  .modal-head h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+  .modal-body {
+    padding: 14px 16px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .modal-foot {
+    padding: 12px 16px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end;
+  }
+  .modal-foot button {
+    margin-left: 8px;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-weight: 600;
+  }
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .form-row {
+    display: -webkit-flex;
+    display: flex;
+    margin: 0 -6px;
+  }
+  .form-col {
+    -webkit-flex: 1;
+    flex: 1;
+    padding: 0 6px;
+    min-width: 0;
+  }
+  .inline-group {
+    display: -webkit-flex;
+    display: flex;
+  }
+  .inline-group .input-ctrl {
+    -webkit-flex: 1;
+    flex: 1;
+  }
+  .inline-group button {
+    margin-left: 6px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .help-text {
+    font-size: 11px;
+    margin-top: 3px;
+  }
+  .check-row {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .check-row input {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+  }
+  .calc-box {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .calc-result {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  table.bit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 8px 0 14px 0;
+  }
+  table.bit-table th,
+  table.bit-table td {
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .warn-banner {
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    background-color: #78350f;
+    color: #fde68a;
+  }
+  body.theme-light .warn-banner {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+  }
+  .action-btn-row button {
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 6px 4px 0;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 200;
+    display: none;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  /* Lite Mode */
+  body.lite-mode * {
+    -webkit-transition: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Utilities */
+  .hidden { display: none !important; }
+
+  /* Responsive Mobile / Outdated Phones */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      -webkit-transform: translateX(-100%);
+      transform: translateX(-100%);
+    }
+    .sidebar.open {
+      -webkit-transform: translateX(0);
+      transform: translateX(0);
+    }
+    .sidebar-backdrop.open {
+      display: block;
+    }
+    .model-pill {
+      max-width: 145px;
+    }
+    .hide-mobile {
+      display: none !important;
+    }
+    .msg-bubble {
+      max-width: 96%;
+    }
+    .form-row {
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+    .form-col {
+      margin-bottom: 10px;
+    }
+    .composer-hint-right {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body class="theme-dark">
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <span class="brand-badge">B</span>
+        <span>BitBox AI</span>
+      </div>
+      <button id="closeSidebarBtn" class="icon-btn btn-ghost menu-toggle" title="Close menu">&times;</button>
+    </div>
+
+    <div class="sidebar-actions">
+      <button id="newChatBtn" class="new-chat-btn btn-primary">+ New Chat</button>
+    </div>
+
+    <div class="search-wrap">
+      <input id="chatSearchInput" class="input-ctrl" type="text" placeholder="Search chats...">
+    </div>
+
+    <div id="chatList" class="chat-list"></div>
+
+    <div class="sidebar-foot divider">
+      <button id="openBitGuideSide" class="sidebar-foot-btn btn-ghost">&#9881; Bit-Size &amp; RAM Guide</button>
+      <button id="openSettingsSide" class="sidebar-foot-btn btn-ghost">&#9889; Providers &amp; Settings</button>
+      <button id="installAppBtn" class="sidebar-foot-btn btn-ghost hidden">&#8681; Install App (PWA)</button>
+      <div class="muted" style="padding: 4px 10px 0 10px; font-size: 11px;">
+        Zero-install &bull; Win7 32-bit &bull; Phones &bull; Desktop
+      </div>
+    </div>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- Main Chat Area -->
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="openSidebarBtn" class="icon-btn btn-ghost menu-toggle" title="Open menu">&#9776;</button>
+        <button id="modelPill" class="model-pill surface" title="Click to change provider or model">
+          <span id="statusDot" class="status-dot demo"></span>
+          <span id="modelPillText">Demo Mode &bull; BitBox</span>
+        </button>
+      </div>
+      <div class="topbar-right">
+        <button id="openBitGuideTop" class="icon-btn btn-ghost hide-mobile" title="Bit-Size &amp; RAM Calculator">Bit Guide</button>
+        <button id="themeToggleBtn" class="icon-btn btn-ghost" title="Toggle Dark/Light Theme">&#9788;</button>
+        <button id="openSettingsTop" class="icon-btn btn-ghost" title="Settings &amp; Models">Settings</button>
+      </div>
+    </header>
+
+    <section id="messagesScroll" class="messages-scroll">
+      <div id="messagesInner" class="messages-inner"></div>
+    </section>
+
+    <footer class="composer-wrap">
+      <div class="composer-inner">
+        <div id="attachBar" class="attach-bar"></div>
+        <div class="composer-box">
+          <textarea id="composerInput" class="composer-input" rows="1" placeholder="Ask anything... (Shift+Enter for new line)"></textarea>
+          <div class="composer-btns">
+            <input id="fileInput" type="file" class="hidden" accept=".txt,.md,.json,.csv,.js,.py,.html,.css,.c,.cpp,.java,.xml,.log">
+            <button id="attachBtn" class="icon-btn btn-ghost" title="Attach text or code file">&#128206;</button>
+            <button id="sendBtn" class="send-btn btn-primary" title="Send message">Send</button>
+            <button id="stopBtn" class="send-btn btn-danger hidden" title="Stop generation">Stop</button>
+          </div>
+        </div>
+        <div class="composer-hint muted">
+          <span id="hintLeft">Offline-ready single file &bull; Keys stay on your device</span>
+          <span id="tokenCount" class="composer-hint-right">~0 tokens</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Providers &amp; Settings</h2>
+      <button id="closeSettingsBtn" class="icon-btn btn-ghost">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="mixedContentWarn" class="warn-banner hidden">
+        You opened this page over HTTPS. Local <code>http://127.0.0.1</code> servers (Ollama / llama.cpp) may be blocked by the browser. Open <strong>index.html</strong> directly from disk on your laptop for local models!
+      </div>
+
+      <div class="form-group">
+        <label for="providerSelect">LLM Provider</label>
+        <select id="providerSelect" class="input-ctrl">
+          <option value="demo">Demo Mode (Offline &mdash; No Key Needed)</option>
+          <option value="openrouter">OpenRouter (100+ Modern &amp; Free Models)</option>
+          <option value="groq">Groq (Ultra-Fast Free Tier)</option>
+          <option value="gemini">Google Gemini (Native API)</option>
+          <option value="openai">OpenAI (GPT Models)</option>
+          <option value="huggingface">Hugging Face Router (Open / Quantized)</option>
+          <option value="ollama">Local Ollama (127.0.0.1:11434)</option>
+          <option value="llamacpp">Local llama.cpp / BitNet / LM Studio (127.0.0.1:8080)</option>
+          <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+        </select>
+        <div id="providerHelp" class="help-text muted"></div>
+      </div>
+
+      <div class="form-group" id="baseUrlGroup">
+        <label for="baseUrlInput">API Endpoint URL</label>
+        <input id="baseUrlInput" class="input-ctrl" type="text" placeholder="https://openrouter.ai/api/v1/chat/completions">
+      </div>
+
+      <div class="form-group" id="apiKeyGroup">
+        <label for="apiKeyInput">API Key</label>
+        <div class="inline-group">
+          <input id="apiKeyInput" class="input-ctrl" type="password" placeholder="Paste your API key here">
+          <button id="toggleKeyBtn" type="button" class="btn-secondary">Show</button>
+        </div>
+        <div class="help-text muted">Never uploaded anywhere except the selected LLM endpoint.</div>
+      </div>
+
+      <div class="form-group" id="modelGroup">
+        <label for="modelInput">Model ID</label>
+        <div class="inline-group">
+          <input id="modelInput" class="input-ctrl" type="text" placeholder="Model name">
+          <button id="fetchModelsBtn" type="button" class="btn-secondary">Fetch Models</button>
+        </div>
+        <div style="margin-top:6px;">
+          <select id="modelPresetSelect" class="input-ctrl"></select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="systemPromptInput">System Prompt</label>
+        <textarea id="systemPromptInput" class="input-ctrl" rows="2" placeholder="You are a helpful, concise assistant."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <div class="form-group">
+            <label for="tempInput">Temperature (0.0 &ndash; 2.0)</label>
+            <input id="tempInput" class="input-ctrl" type="number" step="0.1" min="0" max="2">
+          </div>
+        </div>
+        <div class="form-col">
+          <div class="form-group">
+            <label for="maxTokensInput">Max Tokens</label>
+            <input id="maxTokensInput" class="input-ctrl" type="number" step="64" min="64" max="32768">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="check-row"><input id="streamToggle" type="checkbox"> Enable live streaming (auto-falls back on old browsers)</label>
+        <label class="check-row"><input id="saveKeysToggle" type="checkbox"> Remember API key in browser storage (localStorage)</label>
+        <label class="check-row"><input id="liteModeToggle" type="checkbox"> Lite Mode (disable animations for Win7 / old phones)</label>
+      </div>
+
+      <div class="divider" style="padding-top:12px; margin-top:8px;">
+        <div style="font-size:12px; font-weight:600; margin-bottom:6px;">Data &amp; Backup</div>
+        <div class="action-btn-row">
+          <button id="exportJsonBtn" type="button" class="btn-secondary">Export Chats (JSON)</button>
+          <button id="exportMdBtn" type="button" class="btn-secondary">Export Current (MD)</button>
+          <input id="importJsonInput" type="file" class="hidden" accept=".json">
+          <button id="importJsonBtn" type="button" class="btn-secondary">Import JSON</button>
+          <button id="clearAllBtn" type="button" class="btn-danger">Clear All Data</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot divider">
+      <button id="cancelSettingsBtn" type="button" class="btn-secondary">Cancel</button>
+      <button id="saveSettingsBtn" type="button" class="btn-primary">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bit-Size & Device Compatibility Guide Modal -->
+<div id="bitGuideModal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Bit-Size Quantization &amp; RAM Guide</h2>
+      <button id="closeBitGuideBtn" class="icon-btn btn-ghost">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted" style="margin-top:0; font-size:13px;">
+        Calculate whether a quantized ("bit-size") LLM fits locally on your <strong>Windows 7 32-bit laptop</strong> (~2 GB per-process RAM limit), an <strong>old Android phone</strong> (1&ndash;2 GB RAM), or a <strong>modern PC</strong>. Bigger models run easily via cloud APIs in Settings!
+      </p>
+
+      <div class="calc-box surface">
+        <div class="form-row">
+          <div class="form-col">
+            <label for="calcParams" style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Model Size (Parameters)</label>
+            <select id="calcParams" class="input-ctrl">
+              <option value="0.5">0.5B (Tiny &mdash; Qwen2.5 0.5B)</option>
+              <option value="1">1B (Llama 3.2 1B / TinyLlama 1.1B)</option>
+              <option value="1.5" selected>1.5B (Qwen2.5 / DeepSeek R1 1.5B)</option>
+              <option value="2">2B (Gemma 2B / BitNet 2B)</option>
+              <option value="3">3B (Llama 3.2 3B / Phi-3.5 mini)</option>
+              <option value="7">7B (Mistral / Qwen 7B)</option>
+              <option value="8">8B (Llama 3.1 8B)</option>
+              <option value="14">14B (Qwen 14B / Phi-4)</option>
+              <option value="32">32B (DeepSeek / Qwen 32B)</option>
+              <option value="70">70B (Llama 70B)</option>
+            </select>
+          </div>
+          <div class="form-col">
+            <label for="calcBits" style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Quantization (Bit-Size)</label>
+            <select id="calcBits" class="input-ctrl">
+              <option value="1.6">1.58-bit (BitNet b1.58)</option>
+              <option value="2.5">2-bit (Q2_K / IQ2_XS)</option>
+              <option value="3.5">3-bit (Q3_K_M)</option>
+              <option value="4.5" selected>4-bit (Q4_K_M &mdash; Best Balance)</option>
+              <option value="5.5">5-bit (Q5_K_M)</option>
+              <option value="8.5">8-bit (Q8_0 &mdash; Near Lossless)</option>
+              <option value="16">16-bit (FP16 / BF16)</option>
+            </select>
+          </div>
+        </div>
+        <div id="calcResult" class="calc-result"></div>
+        <div id="calcBadges" style="margin-top:6px;"></div>
+      </div>
+
+      <h3 style="font-size:14px; margin:12px 0 6px 0;">Quantization Cheat Sheet</h3>
+      <table class="bit-table">
+        <thead>
+          <tr>
+            <th>Format</th>
+            <th>Size / Param</th>
+            <th>Quality</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1-bit / 1.58-bit</strong></td>
+            <td>~0.20 GB / B</td>
+            <td>Compact</td>
+            <td>Ultra-low RAM CPUs (BitNet)</td>
+          </tr>
+          <tr>
+            <td><strong>2-bit (Q2_K)</strong></td>
+            <td>~0.31 GB / B</td>
+            <td>Lower</td>
+            <td>Emergency fit on Win7 32-bit</td>
+          </tr>
+          <tr>
+            <td><strong>3-bit (Q3_K_M)</strong></td>
+            <td>~0.44 GB / B</td>
+            <td>Good</td>
+            <td>Old phones / 2&ndash;3 GB laptops</td>
+          </tr>
+          <tr>
+            <td><strong>4-bit (Q4_K_M)</strong></td>
+            <td>~0.56 GB / B</td>
+            <td>Great</td>
+            <td>Recommended everyday default</td>
+          </tr>
+          <tr>
+            <td><strong>8-bit (Q8_0)</strong></td>
+            <td>~1.06 GB / B</td>
+            <td>Excellent</td>
+            <td>8+ GB RAM modern PCs</td>
+          </tr>
+          <tr>
+            <td><strong>16-bit (FP16)</strong></td>
+            <td>~2.00 GB / B</td>
+            <td>Full</td>
+            <td>Workstations &amp; GPUs</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:14px; margin:12px 0 6px 0;">Run Local Tiny Models &amp; Connect Here</h3>
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>llama.cpp (Windows / Linux / Android Termux)</span>
+          <button type="button" class="btn-ghost copy-cmd-btn" data-cmd="llama-server -m qwen2.5-0.5b-instruct-q4_k_m.gguf -c 2048 --host 127.0.0.1 --port 8080">Copy</button>
+        </div>
+        <pre>llama-server -m qwen2.5-0.5b-instruct-q4_k_m.gguf -c 2048 --host 127.0.0.1 --port 8080</pre>
+      </div>
+      <div class="code-wrap">
+        <div class="code-head">
+          <span>Ollama (PC / Server on same Wi-Fi)</span>
+          <button type="button" class="btn-ghost copy-cmd-btn" data-cmd="OLLAMA_ORIGINS=* ollama serve &amp;&amp; ollama run qwen2.5:0.5b">Copy</button>
+        </div>
+        <pre>OLLAMA_ORIGINS=* ollama serve &amp;&amp; ollama run qwen2.5:0.5b</pre>
+      </div>
+      <p class="muted" style="font-size:12px; margin-bottom:0;">
+        Tip: On Android phones, open the GitHub Pages link in Chrome and tap <strong>Add to Home screen</strong> to install BitBox AI like a tiny <code>.apk</code>!
+      </p>
+    </div>
+    <div class="modal-foot divider">
+      <button id="closeBitGuideFootBtn" type="button" class="btn-primary">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_CHATS = "bitbox_chats_v1";
+  var STORAGE_SETTINGS = "bitbox_settings_v1";
+  var STORAGE_THEME = "bitbox_theme_v1";
+  var STORAGE_ACTIVE = "bitbox_active_v1";
+
+  var PROVIDERS = {
+    demo: {
+      name: "Demo Mode",
+      url: "",
+      needsKey: false,
+      defaultModel: "bitbox-offline-helper",
+      help: "Works offline with zero setup. Explains Win7 32-bit tips, bit-size quantization, and how to connect real LLMs.",
+      presets: [
+        "bitbox-offline-helper"
+      ]
+    },
+    openrouter: {
+      name: "OpenRouter",
+      url: "https://openrouter.ai/api/v1/chat/completions",
+      needsKey: true,
+      defaultModel: "meta-llama/llama-3.2-3b-instruct:free",
+      help: "One key for 100+ models including free Llama, Qwen, DeepSeek, Mistral, Gemini, Claude, and GPT.",
+      presets: [
+        "meta-llama/llama-3.2-3b-instruct:free",
+        "qwen/qwen-2.5-7b-instruct:free",
+        "deepseek/deepseek-chat-v3-0324:free",
+        "google/gemma-3-12b-it:free",
+        "openai/gpt-4o-mini",
+        "anthropic/claude-3.5-sonnet"
+      ]
+    },
+    groq: {
+      name: "Groq",
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      needsKey: true,
+      defaultModel: "llama-3.1-8b-instant",
+      help: "Extremely fast inference with a generous free tier. Ideal for older laptops and phones.",
+      presets: [
+        "llama-3.1-8b-instant",
+        "llama-3.3-70b-versatile",
+        "gemma2-9b-it",
+        "qwen-qwq-32b"
+      ]
+    },
+    gemini: {
+      name: "Gemini",
+      url: "https://generativelanguage.googleapis.com/v1beta",
+      needsKey: true,
+      defaultModel: "gemini-2.0-flash",
+      help: "Connect directly to Google Gemini using your AI Studio API key.",
+      presets: [
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "gemini-1.5-flash",
+        "gemini-1.5-pro"
+      ]
+    },
+    openai: {
+      name: "OpenAI",
+      url: "https://api.openai.com/v1/chat/completions",
+      needsKey: true,
+      defaultModel: "gpt-4o-mini",
+      help: "Direct connection to OpenAI Chat Completions API.",
+      presets: [
+        "gpt-4o-mini",
+        "gpt-4o",
+        "o3-mini"
+      ]
+    },
+    huggingface: {
+      name: "HuggingFace",
+      url: "https://router.huggingface.co/v1/chat/completions",
+      needsKey: true,
+      defaultModel: "Qwen/Qwen2.5-7B-Instruct",
+      help: "Open-source and quantized community models via Hugging Face Inference Router.",
+      presets: [
+        "Qwen/Qwen2.5-7B-Instruct",
+        "Qwen/Qwen2.5-1.5B-Instruct",
+        "meta-llama/Llama-3.2-1B-Instruct",
+        "mistralai/Mistral-7B-Instruct-v0.3"
+      ]
+    },
+    ollama: {
+      name: "Ollama",
+      url: "http://127.0.0.1:11434/v1/chat/completions",
+      needsKey: false,
+      defaultModel: "qwen2.5:0.5b",
+      help: "Connect to Ollama on this PC or another PC on your Wi-Fi (set OLLAMA_ORIGINS=*).",
+      presets: [
+        "qwen2.5:0.5b",
+        "qwen2.5:1.5b",
+        "llama3.2:1b",
+        "tinyllama",
+        "phi3:mini",
+        "deepseek-r1:1.5b"
+      ]
+    },
+    llamacpp: {
+      name: "llama.cpp",
+      url: "http://127.0.0.1:8080/v1/chat/completions",
+      needsKey: false,
+      defaultModel: "local-gguf",
+      help: "Connect to llama-server, BitNet server, LM Studio, or Termux llama.cpp running 1-bit/2-bit/4-bit GGUF models.",
+      presets: [
+        "local-gguf",
+        "bitnet-b1.58-2b",
+        "qwen2.5-0.5b-q4_k_m",
+        "llama-3.2-1b-q4_k_m"
+      ]
+    },
+    custom: {
+      name: "Custom API",
+      url: "http://127.0.0.1:8000/v1/chat/completions",
+      needsKey: false,
+      defaultModel: "default",
+      help: "Any OpenAI-compatible endpoint (vLLM, LocalAI, Jan, KoboldCpp, DeepSeek, etc.).",
+      presets: [
+        "default"
+      ]
+    }
+  };
+
+  var DEFAULT_SETTINGS = {
+    provider: "demo",
+    baseUrl: "",
+    apiKey: "",
+    model: "bitbox-offline-helper",
+    systemPrompt: "You are a helpful, clear, and concise assistant.",
+    temperature: 0.7,
+    maxTokens: 1024,
+    stream: true,
+    saveKeys: true,
+    liteMode: false
+  };
+
+  var state = {
+    chats: [],
+    activeChatId: null,
+    settings: cloneObj(DEFAULT_SETTINGS),
+    sessionApiKey: "",
+    theme: "dark",
+    attachments: [],
+    isGenerating: false,
+    abortFn: null,
+    deferredInstallPrompt: null,
+    toastTimer: null
+  };
+
+  /* Utility Functions (ES5-safe) */
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function cloneObj(obj) {
+    var out = {};
+    var k;
+    for (k in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, k)) {
+        out[k] = obj[k];
+      }
+    }
+    return out;
+  }
+
+  function genId() {
+    return "id-" + new Date().getTime().toString(36) + "-" + Math.random().toString(36).substr(2, 8);
+  }
+
+  function safeTrim(str) {
+    return String(str === undefined || str === null ? "" : str).replace(/^\s+|\s+$/g, "");
+  }
+
+  function startsWithStr(str, prefix) {
+    return String(str).indexOf(prefix) === 0;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage ? window.localStorage.getItem(key) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, val) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(key, val);
+      }
+    } catch (e) {
+      showToast("Storage full or blocked");
+    }
+  }
+
+  function safeStorageRemove(key) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.removeItem(key);
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function showToast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.style.display = "block";
+    if (state.toastTimer) {
+      clearTimeout(state.toastTimer);
+    }
+    state.toastTimer = setTimeout(function () {
+      el.style.display = "none";
+    }, 2600);
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(label || "Copied!");
+      }, function () {
+        fallbackCopy(text, label);
+      });
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+
+  function fallbackCopy(text, label) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(label || "Copied!");
+    } catch (e) {
+      showToast("Copy failed - select manually");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function estimateTokens(text) {
+    if (!text) return 0;
+    return Math.ceil(text.length / 4);
+  }
+
+  function getActiveApiKey() {
+    if (state.settings.saveKeys) {
+      return state.settings.apiKey || state.sessionApiKey || "";
+    }
+    return state.sessionApiKey || state.settings.apiKey || "";
+  }
+
+  /* Safe Markdown Renderer */
+  function renderMarkdown(raw) {
+    if (!raw) return { html: "", codeBlocks: [] };
+    var codeBlocks = [];
+    var text = String(raw).replace(/\r\n/g, "\n");
+
+    text = text.replace(/```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g, function (m, lang, code) {
+      var idx = codeBlocks.length;
+      codeBlocks.push({
+        lang: lang || "code",
+        code: code
+      });
+      return "@@CODEBLOCK_" + idx + "@@";
+    });
+
+    text = escapeHtml(text);
+    text = text.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+    text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, label, url) {
+      var lower = url.toLowerCase();
+      if (startsWithStr(lower, "https://") || startsWithStr(lower, "http://") || startsWithStr(lower, "mailto:")) {
+        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+      }
+      return label;
+    });
+
+    var lines = text.split("\n");
+    var html = [];
+    var inUl = false;
+    var inOl = false;
+    var i, line, trimmed;
+
+    function closeLists() {
+      if (inUl) { html.push("</ul>"); inUl = false; }
+      if (inOl) { html.push("</ol>"); inOl = false; }
+    }
+
+    for (i = 0; i < lines.length; i++) {
+      line = lines[i];
+      trimmed = safeTrim(line);
+
+      if (!trimmed) {
+        closeLists();
+        continue;
+      }
+
+      if (/^@@CODEBLOCK_(\d+)@@$/.test(trimmed)) {
+        closeLists();
+        html.push(trimmed);
+      } else if (/^###\s+/.test(trimmed)) {
+        closeLists();
+        html.push("<h3>" + trimmed.replace(/^###\s+/, "") + "</h3>");
+      } else if (/^##\s+/.test(trimmed)) {
+        closeLists();
+        html.push("<h2>" + trimmed.replace(/^##\s+/, "") + "</h2>");
+      } else if (/^#\s+/.test(trimmed)) {
+        closeLists();
+        html.push("<h1>" + trimmed.replace(/^#\s+/, "") + "</h1>");
+      } else if (/^[-*]\s+/.test(trimmed)) {
+        if (inOl) { html.push("</ol>"); inOl = false; }
+        if (!inUl) { html.push("<ul>"); inUl = true; }
+        html.push("<li>" + trimmed.replace(/^[-*]\s+/, "") + "</li>");
+      } else if (/^\d+\.\s+/.test(trimmed)) {
+        if (inUl) { html.push("</ul>"); inUl = false; }
+        if (!inOl) { html.push("<ol>"); inOl = true; }
+        html.push("<li>" + trimmed.replace(/^\d+\.\s+/, "") + "</li>");
+      } else if (/^---+$/.test(trimmed)) {
+        closeLists();
+        html.push('<div class="divider" style="margin:8px 0;"></div>');
+      } else {
+        closeLists();
+        html.push("<p>" + line + "</p>");
+      }
+    }
+    closeLists();
+
+    var out = html.join("\n");
+    for (i = 0; i < codeBlocks.length; i++) {
+      var cb = codeBlocks[i];
+      var escapedCode = escapeHtml(cb.code);
+      var blockHtml =
+        '<div class="code-wrap">' +
+          '<div class="code-head">' +
+            '<span>' + escapeHtml(cb.lang) + '</span>' +
+            '<button type="button" class="btn-ghost code-copy-btn" data-code-idx="' + i + '">Copy</button>' +
+          '</div>' +
+          '<pre><code>' + escapedCode + '</code></pre>' +
+        '</div>';
+      out = out.replace("@@CODEBLOCK_" + i + "@@", blockHtml);
+    }
+
+    return { html: out, codeBlocks: codeBlocks };
+  }
+
+  /* Persistence */
+  function loadState() {
+    var savedTheme = safeStorageGet(STORAGE_THEME);
+    if (savedTheme === "light" || savedTheme === "dark") {
+      state.theme = savedTheme;
+    }
+
+    var rawSettings = safeStorageGet(STORAGE_SETTINGS);
+    if (rawSettings) {
+      try {
+        var parsed = JSON.parse(rawSettings);
+        var k;
+        for (k in DEFAULT_SETTINGS) {
+          if (Object.prototype.hasOwnProperty.call(parsed, k)) {
+            state.settings[k] = parsed[k];
+          }
+        }
+      } catch (e) { /* keep defaults */ }
+    }
+
+    var rawChats = safeStorageGet(STORAGE_CHATS);
+    if (rawChats) {
+      try {
+        var list = JSON.parse(rawChats);
+        if (Object.prototype.toString.call(list) === "[object Array]") {
+          state.chats = list;
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    state.activeChatId = safeStorageGet(STORAGE_ACTIVE);
+    if (!getChatById(state.activeChatId) && state.chats.length > 0) {
+      state.activeChatId = state.chats[0].id;
+    }
+  }
+
+  function saveChats() {
+    safeStorageSet(STORAGE_CHATS, JSON.stringify(state.chats));
+    if (state.activeChatId) {
+      safeStorageSet(STORAGE_ACTIVE, state.activeChatId);
+    }
+  }
+
+  function saveSettingsToStorage() {
+    var toSave = cloneObj(state.settings);
+    if (!toSave.saveKeys) {
+      toSave.apiKey = "";
+    }
+    safeStorageSet(STORAGE_SETTINGS, JSON.stringify(toSave));
+  }
+
+  function getChatById(id) {
+    var i;
+    for (i = 0; i < state.chats.length; i++) {
+      if (state.chats[i].id === id) return state.chats[i];
+    }
+    return null;
+  }
+
+  function createChat(title) {
+    var chat = {
+      id: genId(),
+      title: title || "New Chat",
+      createdAt: new Date().getTime(),
+      messages: []
+    };
+    state.chats.unshift(chat);
+    state.activeChatId = chat.id;
+    saveChats();
+    renderChatList();
+    renderMessages();
+    return chat;
+  }
+
+  function deleteChat(id) {
+    var next = [];
+    var i;
+    for (i = 0; i < state.chats.length; i++) {
+      if (state.chats[i].id !== id) next.push(state.chats[i]);
+    }
+    state.chats = next;
+    if (state.activeChatId === id) {
+      state.activeChatId = state.chats.length > 0 ? state.chats[0].id : null;
+    }
+    saveChats();
+    renderChatList();
+    renderMessages();
+  }
+
+  /* Theme & Chrome */
+  function applyThemeAndMode() {
+    var body = document.body;
+    body.className = "theme-" + state.theme + (state.settings.liteMode ? " lite-mode" : "");
+    $("themeToggleBtn").innerHTML = state.theme === "dark" ? "&#9788;" : "&#9790;";
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", state.theme === "dark" ? "#0f172a" : "#ffffff");
+    }
+    updateModelPill();
+  }
+
+  function updateModelPill() {
+    var p = PROVIDERS[state.settings.provider] || PROVIDERS.demo;
+    var modelLabel = state.settings.model || p.defaultModel;
+    var dot = $("statusDot");
+    var hasKey = !p.needsKey || !!getActiveApiKey();
+    if (state.settings.provider === "demo" || !hasKey) {
+      dot.className = "status-dot demo";
+    } else {
+      dot.className = "status-dot";
+    }
+    $("modelPillText").textContent = p.name + " \u2022 " + modelLabel;
+    if (state.settings.provider === "demo") {
+      $("hintLeft").textContent = "Demo Mode (offline) \u2022 Open Settings to connect real LLMs";
+    } else if (!hasKey) {
+      $("hintLeft").textContent = p.name + " selected \u2022 Add your API key in Settings";
+    } else {
+      $("hintLeft").textContent = p.name + " \u2022 " + modelLabel + (state.settings.liteMode ? " \u2022 Lite" : "");
+    }
+  }
+
+  /* Rendering */
+  function renderChatList() {
+    var listEl = $("chatList");
+    var query = safeTrim($("chatSearchInput").value).toLowerCase();
+    listEl.innerHTML = "";
+    var i, chat, shown = 0;
+
+    for (i = 0; i < state.chats.length; i++) {
+      chat = state.chats[i];
+      if (query && chat.title.toLowerCase().indexOf(query) === -1) {
+        continue;
+      }
+      shown++;
+      var item = document.createElement("div");
+      item.className = "chat-item" + (chat.id === state.activeChatId ? " active" : "");
+
+      var title = document.createElement("div");
+      title.className = "chat-item-title";
+      title.textContent = chat.title;
+      title.setAttribute("data-id", chat.id);
+      title.onclick = (function (cid) {
+        return function () {
+          state.activeChatId = cid;
+          saveChats();
+          renderChatList();
+          renderMessages();
+          closeSidebar();
+        };
+      })(chat.id);
+
+      var btns = document.createElement("div");
+      btns.className = "chat-item-btns";
+
+      var renBtn = document.createElement("button");
+      renBtn.className = "btn-ghost";
+      renBtn.title = "Rename";
+      renBtn.innerHTML = "&#9998;";
+      renBtn.onclick = (function (cid, curTitle) {
+        return function (ev) {
+          ev.stopPropagation();
+          var nextTitle = window.prompt("Rename chat:", curTitle);
+          if (nextTitle !== null && safeTrim(nextTitle)) {
+            var c = getChatById(cid);
+            if (c) {
+              c.title = safeTrim(nextTitle).substr(0, 60);
+              saveChats();
+              renderChatList();
+            }
+          }
+        };
+      })(chat.id, chat.title);
+
+      var delBtn = document.createElement("button");
+      delBtn.className = "btn-ghost";
+      delBtn.title = "Delete";
+      delBtn.innerHTML = "&times;";
+      delBtn.onclick = (function (cid) {
+        return function (ev) {
+          ev.stopPropagation();
+          if (window.confirm("Delete this chat?")) {
+            deleteChat(cid);
+          }
+        };
+      })(chat.id);
+
+      btns.appendChild(renBtn);
+      btns.appendChild(delBtn);
+      item.appendChild(title);
+      item.appendChild(btns);
+      listEl.appendChild(item);
+    }
+
+    if (shown === 0) {
+      var empty = document.createElement("div");
+      empty.className = "muted";
+      empty.style.padding = "12px";
+      empty.style.fontSize = "12px";
+      empty.textContent = query ? "No matching chats." : "No saved chats yet.";
+      listEl.appendChild(empty);
+    }
+  }
+
+  function renderWelcome() {
+    var inner = $("messagesInner");
+    var html =
+      '<div class="empty-state">' +
+        '<div class="empty-logo">B</div>' +
+        '<h1 class="empty-title">BitBox AI</h1>' +
+        '<p class="empty-sub muted">A single-file, zero-install LLM interface built to run smoothly on <strong>Windows 7 32-bit</strong>, <strong>outdated phones</strong>, and <strong>big desktop screens</strong>.</p>' +
+        '<div class="badge-row">' +
+          '<span class="badge badge-info">Zero Install HTML</span>' +
+          '<span class="badge badge-ok">1-bit to 16-bit Guide</span>' +
+          '<span class="badge badge-warn">OpenRouter &bull; Groq &bull; Gemini &bull; Ollama</span>' +
+        '</div>' +
+        '<div class="chip-grid">' +
+          '<button type="button" class="chip" data-prompt="How can I run a tiny 1-bit or 4-bit LLM on Windows 7 32-bit?">Run tiny LLMs on Win7 32-bit</button>' +
+          '<button type="button" class="chip" data-prompt="How do I connect free modern LLMs like OpenRouter or Groq?">Connect free modern LLMs</button>' +
+          '<button type="button" class="chip" data-prompt="Explain 1-bit, 2-bit, 4-bit, and 8-bit quantization simply.">Explain bit-size quantization</button>' +
+          '<button type="button" class="chip" data-prompt="How do I install BitBox AI like an APK on an old Android phone?">Install on old Android phone</button>' +
+        '</div>' +
+      '</div>';
+    inner.innerHTML = html;
+
+    var chips = inner.querySelectorAll(".chip");
+    var i;
+    for (i = 0; i < chips.length; i++) {
+      chips[i].onclick = function () {
+        var p = this.getAttribute("data-prompt");
+        $("composerInput").value = p;
+        autoResizeComposer();
+        sendMessage();
+      };
+    }
+  }
+
+  function renderMessages() {
+    var chat = getChatById(state.activeChatId);
+    var inner = $("messagesInner");
+    if (!chat || chat.messages.length === 0) {
+      renderWelcome();
+      return;
+    }
+
+    inner.innerHTML = "";
+    var i, msg;
+    for (i = 0; i < chat.messages.length; i++) {
+      msg = chat.messages[i];
+      inner.appendChild(buildMessageEl(msg, i, false));
+    }
+    scrollToBottom();
+  }
+
+  function buildMessageEl(msg, index, isStreaming) {
+    var wrap = document.createElement("div");
+    wrap.className = "msg msg-" + msg.role;
+    wrap.setAttribute("data-msg-idx", index);
+
+    var meta = document.createElement("div");
+    meta.className = "msg-meta muted";
+    if (msg.role === "user") {
+      meta.textContent = "You";
+    } else if (msg.role === "assistant") {
+      meta.textContent = msg.model ? msg.model : "Assistant";
+    } else {
+      meta.textContent = "System Notice";
+    }
+
+    var bubble = document.createElement("div");
+    bubble.className = "msg-bubble";
+
+    if (msg.role === "user") {
+      bubble.textContent = msg.content;
+    } else {
+      bubble.className = "msg-bubble md-body";
+      var rendered = renderMarkdown(msg.content || "");
+      bubble.innerHTML = rendered.html + (isStreaming ? '<span class="typing-cursor"></span>' : "");
+      bindCodeCopyButtons(bubble, rendered.codeBlocks);
+    }
+
+    wrap.appendChild(meta);
+    wrap.appendChild(bubble);
+
+    if (!isStreaming && msg.content) {
+      var actions = document.createElement("div");
+      actions.className = "msg-actions muted";
+      var copyBtn = document.createElement("button");
+      copyBtn.className = "btn-ghost";
+      copyBtn.textContent = "Copy";
+      copyBtn.onclick = (function (txt) {
+        return function () { copyText(txt, "Message copied!"); };
+      })(msg.content);
+      actions.appendChild(copyBtn);
+      wrap.appendChild(actions);
+    }
+
+    return wrap;
+  }
+
+  function bindCodeCopyButtons(container, codeBlocks) {
+    var btns = container.querySelectorAll(".code-copy-btn");
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        var idx = parseInt(this.getAttribute("data-code-idx"), 10);
+        if (codeBlocks[idx]) {
+          copyText(codeBlocks[idx].code, "Code copied!");
+        }
+      };
+    }
+  }
+
+  function updateStreamingBubble(msg) {
+    var inner = $("messagesInner");
+    var last = inner.lastChild;
+    if (!last || !last.querySelector) return;
+    var bubble = last.querySelector(".msg-bubble");
+    if (!bubble) return;
+    var rendered = renderMarkdown(msg.content || "");
+    bubble.innerHTML = rendered.html + '<span class="typing-cursor"></span>';
+    bindCodeCopyButtons(bubble, rendered.codeBlocks);
+    scrollToBottom();
+  }
+
+  function scrollToBottom() {
+    var sc = $("messagesScroll");
+    sc.scrollTop = sc.scrollHeight;
+  }
+
+  function setGeneratingUI(flag) {
+    state.isGenerating = flag;
+    if (flag) {
+      $("sendBtn").className = "send-btn btn-primary hidden";
+      $("stopBtn").className = "send-btn btn-danger";
+    } else {
+      $("sendBtn").className = "send-btn btn-primary";
+      $("stopBtn").className = "send-btn btn-danger hidden";
+    }
+  }
+
+  /* Attachments */
+  function renderAttachments() {
+    var bar = $("attachBar");
+    if (state.attachments.length === 0) {
+      bar.style.display = "none";
+      bar.innerHTML = "";
+      return;
+    }
+    bar.style.display = "block";
+    bar.innerHTML = "";
+    var i;
+    for (i = 0; i < state.attachments.length; i++) {
+      var att = state.attachments[i];
+      var pill = document.createElement("span");
+      pill.className = "attach-pill surface";
+      pill.textContent = att.name + " (" + att.content.length + " chars)";
+      var rm = document.createElement("button");
+      rm.innerHTML = "&times;";
+      rm.onclick = (function (idx) {
+        return function () {
+          state.attachments.splice(idx, 1);
+          renderAttachments();
+        };
+      })(i);
+      pill.appendChild(rm);
+      bar.appendChild(pill);
+    }
+  }
+
+  /* Offline Demo Responder */
+  function buildDemoReply(prompt) {
+    var p = prompt.toLowerCase();
+    if (p.indexOf("win7") !== -1 || p.indexOf("windows 7") !== -1 || p.indexOf("32") !== -1) {
+      return (
+        "### Running LLMs on Windows 7 32-bit\n\n" +
+        "Windows 7 32-bit limits any single program to **~2 GB of RAM** (3\u20134 GB total system RAM). Here is what works best:\n\n" +
+        "1. **Cloud / Free API LLMs (Best Speed & Quality):** Open **Settings** and select **OpenRouter** or **Groq**. Modern 70B+ models run instantly while BitBox AI uses almost zero RAM.\n" +
+        "2. **Local Tiny Quantized Models:** Use **0.5B\u20131.5B** models at **Q2_K / Q4_K_M** or **BitNet 1.58-bit** (~0.4\u20131.2 GB RAM) via `llama.cpp` or a LAN server, then pick **Local llama.cpp** or **Local Ollama** in Settings.\n" +
+        "3. **Enable Lite Mode:** In Settings, check **Lite Mode** to turn off UI animations for maximum responsiveness.\n\n" +
+        "Tap **Bit Guide** in the top bar to test any model size in the RAM calculator!"
+      );
+    }
+    if (p.indexOf("apk") !== -1 || p.indexOf("android") !== -1 || p.indexOf("phone") !== -1 || p.indexOf("install") !== -1) {
+      return (
+        "### Installing BitBox AI Like an `.apk` on Outdated Phones\n\n" +
+        "BitBox AI is a **Progressive Web App (PWA)** written in legacy-safe HTML/CSS/ES5 JavaScript:\n\n" +
+        "- **Option 1 (GitHub Pages):** Push this repo to GitHub, enable **Settings \u2192 Pages**, open the link in Chrome on your Android phone, and tap **Menu \u2192 Add to Home screen**. It launches full-screen like a tiny `.apk`!\n" +
+        "- **Option 2 (Zero Internet File):** Copy just `index.html` onto your phone or laptop and open it directly in any browser.\n" +
+        "- **Low-RAM Tip:** Turn on **Lite Mode** in Settings for smooth scrolling on older devices."
+      );
+    }
+    if (p.indexOf("quant") !== -1 || p.indexOf("bit") !== -1) {
+      return (
+        "### Bit-Size Quantization Explained Simply\n\n" +
+        "Quantization shrinks model weights from **16-bit** down to fewer bits so they fit in smaller RAM:\n\n" +
+        "- **1-bit / 1.58-bit (BitNet):** Ultra-tiny (~0.2 GB per billion params), designed for CPUs.\n" +
+        "- **2-bit (Q2_K):** Smallest GGUF emergency fit, noticeable quality drop.\n" +
+        "- **4-bit (Q4_K_M):** Sweet spot! ~4\u00d7 smaller than FP16 with great answers.\n" +
+        "- **8-bit (Q8_0):** Almost identical to full precision, needs ~2\u00d7 more RAM than 4-bit.\n\n" +
+        "Open **Bit Guide** in the header to calculate exact RAM for `0.5B` to `70B` models!"
+      );
+    }
+    if (p.indexOf("connect") !== -1 || p.indexOf("openrouter") !== -1 || p.indexOf("groq") !== -1 || p.indexOf("free") !== -1 || p.indexOf("api") !== -1) {
+      return (
+        "### Connecting Real Modern LLMs in 3 Steps\n\n" +
+        "1. Click **Settings** (or the model pill in the top bar).\n" +
+        "2. Choose a provider:\n" +
+        "   - **OpenRouter:** Free tier models like `meta-llama/llama-3.2-3b-instruct:free` and `deepseek/deepseek-chat-v3-0324:free`.\n" +
+        "   - **Groq:** Ultra-fast free tier (`llama-3.1-8b-instant`).\n" +
+        "   - **Google Gemini:** Direct API (`gemini-2.0-flash`).\n" +
+        "   - **Local Ollama / llama.cpp:** Offline models on your own hardware.\n" +
+        "3. Paste your API key, click **Save Settings**, and start chatting!\n\n" +
+        "Your API keys never leave your browser except to talk directly to the provider you chose."
+      );
+    }
+    return (
+      "You are currently in **BitBox AI Demo Mode** (100% offline, zero API key needed).\n\n" +
+      "You said: `" + prompt.replace(/`/g, "'").substr(0, 120) + "`\n\n" +
+      "To get real AI answers from any modern LLM:\n" +
+      "- Click **Settings** at the top right\n" +
+      "- Pick **OpenRouter**, **Groq**, **Gemini**, **OpenAI**, **HuggingFace**, **Ollama**, or **llama.cpp**\n" +
+      "- Enter your API key (or local server URL) and press **Save Settings**.\n\n" +
+      "Try asking me about **Win7 32-bit**, **bit-size quantization**, or **installing on Android**!"
+    );
+  }
+
+  /* Send & Request Engine */
+  function sendMessage() {
+    if (state.isGenerating) return;
+    var input = $("composerInput");
+    var rawText = safeTrim(input.value);
+    if (!rawText && state.attachments.length === 0) return;
+
+    var combined = rawText;
+    if (state.attachments.length > 0) {
+      var attParts = [];
+      var i;
+      for (i = 0; i < state.attachments.length; i++) {
+        var att = state.attachments[i];
+        attParts.push("\n\n--- Attached File: " + att.name + " ---\n" + att.content);
+      }
+      combined = (rawText || "Please analyze the attached file(s).") + attParts.join("");
+    }
+
+    var chat = getChatById(state.activeChatId);
+    if (!chat) {
+      chat = createChat((rawText || "File analysis").substr(0, 42));
+    } else if (chat.messages.length === 0) {
+      chat.title = (rawText || "File analysis").substr(0, 42);
+    }
+
+    chat.messages.push({
+      role: "user",
+      content: combined,
+      ts: new Date().getTime()
+    });
+
+    input.value = "";
+    state.attachments = [];
+    renderAttachments();
+    autoResizeComposer();
+    updateTokenCount();
+
+    var p = PROVIDERS[state.settings.provider] || PROVIDERS.demo;
+    var activeModel = state.settings.model || p.defaultModel;
+
+    var assistantMsg = {
+      role: "assistant",
+      content: "",
+      model: activeModel,
+      ts: new Date().getTime()
+    };
+    chat.messages.push(assistantMsg);
+    saveChats();
+    renderChatList();
+
+    var inner = $("messagesInner");
+    if (chat.messages.length === 2) {
+      inner.innerHTML = "";
+      inner.appendChild(buildMessageEl(chat.messages[0], 0, false));
+    } else {
+      inner.appendChild(buildMessageEl(chat.messages[chat.messages.length - 2], chat.messages.length - 2, false));
+    }
+    inner.appendChild(buildMessageEl(assistantMsg, chat.messages.length - 1, true));
+    scrollToBottom();
+    setGeneratingUI(true);
+
+    if (state.settings.provider === "demo") {
+      runDemoStream(assistantMsg, rawText || combined);
+      return;
+    }
+
+    var apiKey = getActiveApiKey();
+    if (p.needsKey && !apiKey) {
+      finishGeneration(assistantMsg, "Please add an API key for **" + p.name + "** in **Settings**, or switch back to **Demo Mode**.");
+      return;
+    }
+
+    var history = [];
+    var start = Math.max(0, chat.messages.length - 21);
+    var idx;
+    for (idx = start; idx < chat.messages.length - 1; idx++) {
+      var m = chat.messages[idx];
+      if (m.role === "user" || m.role === "assistant") {
+        history.push({ role: m.role, content: m.content });
+      }
+    }
+
+    if (state.settings.provider === "gemini") {
+      callGemini(history, assistantMsg, apiKey);
+    } else {
+      callOpenAICompatible(history, assistantMsg, apiKey);
+    }
+  }
+
+  function runDemoStream(assistantMsg, prompt) {
+    var full = buildDemoReply(prompt);
+    if (state.settings.liteMode) {
+      finishGeneration(assistantMsg, full);
+      return;
+    }
+    var pos = 0;
+    var cancelled = false;
+    var timer = setInterval(function () {
+      if (cancelled) {
+        clearInterval(timer);
+        return;
+      }
+      pos += 14;
+      if (pos >= full.length) {
+        clearInterval(timer);
+        finishGeneration(assistantMsg, full);
+      } else {
+        assistantMsg.content = full.substr(0, pos);
+        updateStreamingBubble(assistantMsg);
+      }
+    }, 24);
+    state.abortFn = function () {
+      cancelled = true;
+      clearInterval(timer);
+      finishGeneration(assistantMsg, assistantMsg.content || "[Stopped]");
+    };
+  }
+
+  function canStream() {
+    return !!(
+      state.settings.stream &&
+      window.fetch &&
+      window.ReadableStream &&
+      window.TextDecoder
+    );
+  }
+
+  function callOpenAICompatible(history, assistantMsg, apiKey) {
+    var p = PROVIDERS[state.settings.provider] || PROVIDERS.custom;
+    var url = safeTrim(state.settings.baseUrl) || p.url;
+    var model = safeTrim(state.settings.model) || p.defaultModel;
+    var msgs = [];
+    if (safeTrim(state.settings.systemPrompt)) {
+      msgs.push({ role: "system", content: safeTrim(state.settings.systemPrompt) });
+    }
+    var i;
+    for (i = 0; i < history.length; i++) {
+      msgs.push(history[i]);
+    }
+
+    var bodyObj = {
+      model: model,
+      messages: msgs,
+      temperature: parseFloat(state.settings.temperature) || 0.7,
+      max_tokens: parseInt(state.settings.maxTokens, 10) || 1024,
+      stream: canStream()
+    };
+
+    var headers = {
+      "Content-Type": "application/json"
+    };
+    if (apiKey) {
+      headers["Authorization"] = "Bearer " + apiKey;
+    }
+    if (state.settings.provider === "openrouter") {
+      headers["HTTP-Referer"] = window.location.href || "https://bitbox-ai.local";
+      headers["X-Title"] = "BitBox AI";
+    }
+
+    if (canStream()) {
+      streamOpenAI(url, headers, bodyObj, assistantMsg);
+    } else {
+      xhrJsonPost(url, headers, bodyObj, function (err, data) {
+        if (err) {
+          finishGeneration(assistantMsg, "**Error:** " + err);
+          return;
+        }
+        var reply = "";
+        if (data && data.choices && data.choices[0]) {
+          if (data.choices[0].message && data.choices[0].message.content) {
+            reply = data.choices[0].message.content;
+          } else if (data.choices[0].text) {
+            reply = data.choices[0].text;
+          }
+        }
+        if (!reply && data && data.error) {
+          reply = "**API Error:** " + (data.error.message || JSON.stringify(data.error));
+        }
+        finishGeneration(assistantMsg, reply || "[Empty response]");
+      });
+    }
+  }
+
+  function streamOpenAI(url, headers, bodyObj, assistantMsg) {
+    var controller = window.AbortController ? new AbortController() : null;
+    var stopped = false;
+    state.abortFn = function () {
+      stopped = true;
+      if (controller) controller.abort();
+      finishGeneration(assistantMsg, assistantMsg.content || "[Stopped]");
+    };
+
+    var fetchOpts = {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify(bodyObj)
+    };
+    if (controller) fetchOpts.signal = controller.signal;
+
+    fetch(url, fetchOpts).then(function (resp) {
+      if (!resp.ok) {
+        return resp.text().then(function (txt) {
+          throw new Error("HTTP " + resp.status + ": " + txt.substr(0, 300));
+        });
+      }
+      var reader = resp.body.getReader();
+      var decoder = new TextDecoder("utf-8");
+      var buffer = "";
+
+      function pump() {
+        return reader.read().then(function (res) {
+          if (stopped) return;
+          if (res.done) {
+            finishGeneration(assistantMsg, assistantMsg.content || "[Empty response]");
+            return;
+          }
+          buffer += decoder.decode(res.value, { stream: true });
+          var lines = buffer.split("\n");
+          buffer = lines.pop();
+          var i, line, jsonStr, parsed, delta;
+          for (i = 0; i < lines.length; i++) {
+            line = safeTrim(lines[i]);
+            if (!line || !startsWithStr(line, "data:")) continue;
+            jsonStr = safeTrim(line.substr(5));
+            if (jsonStr === "[DONE]") {
+              finishGeneration(assistantMsg, assistantMsg.content || "[Empty response]");
+              return;
+            }
+            try {
+              parsed = JSON.parse(jsonStr);
+              delta = parsed.choices && parsed.choices[0] && parsed.choices[0].delta;
+              if (delta && delta.content) {
+                assistantMsg.content += delta.content;
+                updateStreamingBubble(assistantMsg);
+              }
+            } catch (e) { /* skip partial chunk */ }
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function (err) {
+      if (stopped) return;
+      var msg = (err && err.message) ? err.message : String(err);
+      if (msg.indexOf("Failed to fetch") !== -1) {
+        msg += "\n\nTip: Check your internet connection, CORS settings (for Ollama set `OLLAMA_ORIGINS=*`), or mixed-content blocking (`https://` cannot call `http://127.0.0.1`).";
+      }
+      finishGeneration(assistantMsg, "**Error:** " + msg);
+    });
+  }
+
+  function callGemini(history, assistantMsg, apiKey) {
+    var base = safeTrim(state.settings.baseUrl) || PROVIDERS.gemini.url;
+    base = base.replace(/\/+$/, "");
+    var model = safeTrim(state.settings.model) || PROVIDERS.gemini.defaultModel;
+    var contents = [];
+    var i;
+    for (i = 0; i < history.length; i++) {
+      contents.push({
+        role: history[i].role === "assistant" ? "model" : "user",
+        parts: [{ text: history[i].content }]
+      });
+    }
+
+    var bodyObj = {
+      contents: contents,
+      generationConfig: {
+        temperature: parseFloat(state.settings.temperature) || 0.7,
+        maxOutputTokens: parseInt(state.settings.maxTokens, 10) || 1024
+      }
+    };
+    if (safeTrim(state.settings.systemPrompt)) {
+      bodyObj.systemInstruction = {
+        parts: [{ text: safeTrim(state.settings.systemPrompt) }]
+      };
+    }
+
+    var url = base + "/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+    xhrJsonPost(url, { "Content-Type": "application/json" }, bodyObj, function (err, data) {
+      if (err) {
+        finishGeneration(assistantMsg, "**Gemini Error:** " + err);
+        return;
+      }
+      var text = "";
+      try {
+        var parts = data.candidates[0].content.parts;
+        var j;
+        for (j = 0; j < parts.length; j++) {
+          if (parts[j].text) text += parts[j].text;
+        }
+      } catch (e) { /* ignore */ }
+      if (!text && data && data.error) {
+        text = "**Gemini API Error:** " + (data.error.message || JSON.stringify(data.error));
+      }
+      finishGeneration(assistantMsg, text || "[Empty response]");
+    });
+  }
+
+  function xhrJsonPost(url, headers, bodyObj, cb) {
+    var xhr = new XMLHttpRequest();
+    var done = false;
+    state.abortFn = function () {
+      if (!done) {
+        done = true;
+        xhr.abort();
+        cb("Request cancelled by user.", null);
+      }
+    };
+    xhr.open("POST", url, true);
+    var k;
+    for (k in headers) {
+      if (Object.prototype.hasOwnProperty.call(headers, k)) {
+        xhr.setRequestHeader(k, headers[k]);
+      }
+    }
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4 || done) return;
+      done = true;
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          cb(null, JSON.parse(xhr.responseText));
+        } catch (e) {
+          cb("Invalid JSON response from server.", null);
+        }
+      } else {
+        var errTxt = xhr.responseText ? xhr.responseText.substr(0, 300) : "Network or CORS error";
+        cb("HTTP " + xhr.status + ": " + errTxt, null);
+      }
+    };
+    xhr.onerror = function () {
+      if (done) return;
+      done = true;
+      cb("Network/CORS error. Check URL, internet connection, or CORS settings.", null);
+    };
+    try {
+      xhr.send(JSON.stringify(bodyObj));
+    } catch (e) {
+      done = true;
+      cb(String(e), null);
+    }
+  }
+
+  function finishGeneration(assistantMsg, finalText) {
+    assistantMsg.content = finalText;
+    state.abortFn = null;
+    setGeneratingUI(false);
+    saveChats();
+    renderMessages();
+  }
+
+  /* Settings Modal */
+  function openSettings() {
+    var s = state.settings;
+    $("providerSelect").value = s.provider;
+    populateProviderFields(s.provider, true);
+    $("baseUrlInput").value = s.baseUrl || (PROVIDERS[s.provider] ? PROVIDERS[s.provider].url : "");
+    $("apiKeyInput").value = getActiveApiKey();
+    $("modelInput").value = s.model || (PROVIDERS[s.provider] ? PROVIDERS[s.provider].defaultModel : "");
+    $("systemPromptInput").value = s.systemPrompt;
+    $("tempInput").value = s.temperature;
+    $("maxTokensInput").value = s.maxTokens;
+    $("streamToggle").checked = !!s.stream;
+    $("saveKeysToggle").checked = !!s.saveKeys;
+    $("liteModeToggle").checked = !!s.liteMode;
+    checkMixedContentWarning();
+    $("settingsModal").className = "modal-overlay open";
+  }
+
+  function closeSettings() {
+    $("settingsModal").className = "modal-overlay";
+  }
+
+  function populateProviderFields(providerKey, keepValues) {
+    var p = PROVIDERS[providerKey] || PROVIDERS.demo;
+    $("providerHelp").textContent = p.help;
+    $("baseUrlGroup").style.display = providerKey === "demo" ? "none" : "block";
+    $("apiKeyGroup").style.display = providerKey === "demo" ? "none" : "block";
+    $("modelGroup").style.display = providerKey === "demo" ? "none" : "block";
+
+    var presetSel = $("modelPresetSelect");
+    presetSel.innerHTML = "";
+    var opt0 = document.createElement("option");
+    opt0.value = "";
+    opt0.textContent = "-- Quick pick popular model --";
+    presetSel.appendChild(opt0);
+
+    var i;
+    for (i = 0; i < p.presets.length; i++) {
+      var opt = document.createElement("option");
+      opt.value = p.presets[i];
+      opt.textContent = p.presets[i];
+      presetSel.appendChild(opt);
+    }
+
+    if (!keepValues) {
+      $("baseUrlInput").value = p.url;
+      $("modelInput").value = p.defaultModel;
+    }
+    checkMixedContentWarning();
+  }
+
+  function checkMixedContentWarning() {
+    var isHttps = window.location.protocol === "https:";
+    var url = $("baseUrlInput").value || "";
+    var warn = $("mixedContentWarn");
+    if (isHttps && startsWithStr(url, "http://")) {
+      warn.className = "warn-banner";
+    } else {
+      warn.className = "warn-banner hidden";
+    }
+  }
+
+  function saveSettingsFromModal() {
+    var providerKey = $("providerSelect").value;
+    var p = PROVIDERS[providerKey] || PROVIDERS.demo;
+    var keyVal = safeTrim($("apiKeyInput").value);
+
+    state.settings.provider = providerKey;
+    state.settings.baseUrl = safeTrim($("baseUrlInput").value) || p.url;
+    state.settings.model = safeTrim($("modelInput").value) || p.defaultModel;
+    state.settings.systemPrompt = $("systemPromptInput").value;
+    state.settings.temperature = parseFloat($("tempInput").value);
+    if (isNaN(state.settings.temperature)) state.settings.temperature = 0.7;
+    state.settings.maxTokens = parseInt($("maxTokensInput").value, 10) || 1024;
+    state.settings.stream = $("streamToggle").checked;
+    state.settings.saveKeys = $("saveKeysToggle").checked;
+    state.settings.liteMode = $("liteModeToggle").checked;
+
+    state.sessionApiKey = keyVal;
+    state.settings.apiKey = state.settings.saveKeys ? keyVal : "";
+
+    saveSettingsToStorage();
+    applyThemeAndMode();
+    closeSettings();
+    showToast("Settings saved!");
+  }
+
+  function fetchModelsList() {
+    var providerKey = $("providerSelect").value;
+    if (providerKey === "demo") {
+      showToast("No models to fetch in Demo Mode");
+      return;
+    }
+    var base = safeTrim($("baseUrlInput").value);
+    var apiKey = safeTrim($("apiKeyInput").value);
+    var modelsUrl = "";
+
+    if (providerKey === "gemini") {
+      modelsUrl = base.replace(/\/+$/, "") + "/models?key=" + encodeURIComponent(apiKey);
+    } else if (providerKey === "ollama") {
+      modelsUrl = base.replace(/\/v1\/chat\/completions.*$/, "").replace(/\/+$/, "") + "/api/tags";
+    } else {
+      modelsUrl = base.replace(/\/chat\/completions.*$/, "").replace(/\/+$/, "") + "/models";
+    }
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", modelsUrl, true);
+    if (apiKey && providerKey !== "gemini") {
+      xhr.setRequestHeader("Authorization", "Bearer " + apiKey);
+    }
+    showToast("Fetching models...");
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status < 200 || xhr.status >= 300) {
+        showToast("Could not fetch models (HTTP " + xhr.status + ")");
+        return;
+      }
+      try {
+        var data = JSON.parse(xhr.responseText);
+        var ids = [];
+        var i;
+        if (data.data && data.data.length) {
+          for (i = 0; i < data.data.length && i < 80; i++) {
+            if (data.data[i].id) ids.push(data.data[i].id);
+          }
+        } else if (data.models && data.models.length) {
+          for (i = 0; i < data.models.length && i < 80; i++) {
+            var nm = data.models[i].name || data.models[i].model || "";
+            nm = nm.replace(/^models\//, "");
+            if (nm) ids.push(nm);
+          }
+        }
+        if (ids.length === 0) {
+          showToast("No models returned");
+          return;
+        }
+        var sel = $("modelPresetSelect");
+        sel.innerHTML = "";
+        for (i = 0; i < ids.length; i++) {
+          var opt = document.createElement("option");
+          opt.value = ids[i];
+          opt.textContent = ids[i];
+          sel.appendChild(opt);
+        }
+        $("modelInput").value = ids[0];
+        showToast("Loaded " + ids.length + " models!");
+      } catch (e) {
+        showToast("Failed to parse model list");
+      }
+    };
+    xhr.onerror = function () {
+      showToast("Network/CORS error while fetching models");
+    };
+    xhr.send();
+  }
+
+  /* Bit-Size RAM Calculator */
+  function updateRamCalculator() {
+    var params = parseFloat($("calcParams").value) || 1.5;
+    var bits = parseFloat($("calcBits").value) || 4.5;
+    var modelGb = params * (bits / 8.0);
+    var overheadGb = 0.45 + (params > 7 ? 0.6 : 0.2);
+    var totalGb = modelGb + overheadGb;
+
+    $("calcResult").textContent =
+      "Weights: ~" + modelGb.toFixed(2) + " GB  |  Total RAM (with context): ~" + totalGb.toFixed(2) + " GB";
+
+    var phoneBadge, win7Badge, pcBadge;
+    if (totalGb <= 1.2) {
+      phoneBadge = '<span class="badge badge-ok">Old Phone (2 GB): Fits</span>';
+    } else if (totalGb <= 1.9) {
+      phoneBadge = '<span class="badge badge-warn">Old Phone (2 GB): Very Tight</span>';
+    } else {
+      phoneBadge = '<span class="badge badge-bad">Old Phone (2 GB): Use API</span>';
+    }
+
+    if (totalGb <= 1.6) {
+      win7Badge = '<span class="badge badge-ok">Win7 32-bit: Fits Locally</span>';
+    } else if (totalGb <= 2.1) {
+      win7Badge = '<span class="badge badge-warn">Win7 32-bit: Borderline</span>';
+    } else {
+      win7Badge = '<span class="badge badge-bad">Win7 32-bit: Use Cloud API</span>';
+    }
+
+    if (totalGb <= 7.0) {
+      pcBadge = '<span class="badge badge-ok">Modern PC (8\u201316 GB): Great</span>';
+    } else if (totalGb <= 14.0) {
+      pcBadge = '<span class="badge badge-warn">Modern PC (16 GB+): Tight</span>';
+    } else {
+      pcBadge = '<span class="badge badge-bad">Workstation / Cloud GPU</span>';
+    }
+
+    $("calcBadges").innerHTML = phoneBadge + win7Badge + pcBadge;
+  }
+
+  /* Export / Import */
+  function downloadFile(filename, content, mime) {
+    var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function exportAllJson() {
+    downloadFile("bitbox-chats.json", JSON.stringify(state.chats, null, 2), "application/json");
+    showToast("Exported chats JSON");
+  }
+
+  function exportCurrentMd() {
+    var chat = getChatById(state.activeChatId);
+    if (!chat) {
+      showToast("No active chat to export");
+      return;
+    }
+    var lines = ["# " + chat.title, ""];
+    var i;
+    for (i = 0; i < chat.messages.length; i++) {
+      var m = chat.messages[i];
+      lines.push("## " + (m.role === "user" ? "User" : (m.model || "Assistant")));
+      lines.push("");
+      lines.push(m.content);
+      lines.push("");
+    }
+    downloadFile("bitbox-chat.md", lines.join("\n"), "text/markdown");
+    showToast("Exported Markdown");
+  }
+
+  /* Sidebar Mobile Controls */
+  function openSidebar() {
+    $("sidebar").className = "sidebar open";
+    $("sidebarBackdrop").className = "sidebar-backdrop open";
+  }
+
+  function closeSidebar() {
+    $("sidebar").className = "sidebar";
+    $("sidebarBackdrop").className = "sidebar-backdrop";
+  }
+
+  function autoResizeComposer() {
+    var el = $("composerInput");
+    el.style.height = "auto";
+    var next = Math.min(el.scrollHeight, 150);
+    el.style.height = next + "px";
+  }
+
+  function updateTokenCount() {
+    var t = estimateTokens($("composerInput").value);
+    $("tokenCount").textContent = "~" + t + " tokens";
+  }
+
+  /* Event Binding */
+  function bindEvents() {
+    $("openSidebarBtn").onclick = openSidebar;
+    $("closeSidebarBtn").onclick = closeSidebar;
+    $("sidebarBackdrop").onclick = closeSidebar;
+
+    $("newChatBtn").onclick = function () {
+      createChat("New Chat");
+      closeSidebar();
+      $("composerInput").focus();
+    };
+
+    $("chatSearchInput").oninput = renderChatList;
+
+    $("themeToggleBtn").onclick = function () {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      safeStorageSet(STORAGE_THEME, state.theme);
+      applyThemeAndMode();
+    };
+
+    $("modelPill").onclick = openSettings;
+    $("openSettingsTop").onclick = openSettings;
+    $("openSettingsSide").onclick = function () { closeSidebar(); openSettings(); };
+    $("closeSettingsBtn").onclick = closeSettings;
+    $("cancelSettingsBtn").onclick = closeSettings;
+    $("saveSettingsBtn").onclick = saveSettingsFromModal;
+
+    $("providerSelect").onchange = function () {
+      populateProviderFields(this.value, false);
+    };
+    $("baseUrlInput").oninput = checkMixedContentWarning;
+    $("modelPresetSelect").onchange = function () {
+      if (this.value) {
+        $("modelInput").value = this.value;
+      }
+    };
+    $("toggleKeyBtn").onclick = function () {
+      var inp = $("apiKeyInput");
+      if (inp.type === "password") {
+        inp.type = "text";
+        this.textContent = "Hide";
+      } else {
+        inp.type = "password";
+        this.textContent = "Show";
+      }
+    };
+    $("fetchModelsBtn").onclick = fetchModelsList;
+
+    $("exportJsonBtn").onclick = exportAllJson;
+    $("exportMdBtn").onclick = exportCurrentMd;
+    $("importJsonBtn").onclick = function () { $("importJsonInput").click(); };
+    $("importJsonInput").onchange = function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          var arr = JSON.parse(ev.target.result);
+          if (Object.prototype.toString.call(arr) === "[object Array]") {
+            state.chats = arr.concat(state.chats);
+            if (state.chats.length > 0) state.activeChatId = state.chats[0].id;
+            saveChats();
+            renderChatList();
+            renderMessages();
+            showToast("Imported " + arr.length + " chat(s)!");
+          }
+        } catch (e) {
+          showToast("Invalid JSON file");
+        }
+      };
+      reader.readAsText(file);
+      this.value = "";
+    };
+
+    $("clearAllBtn").onclick = function () {
+      if (window.confirm("Delete all chats and saved settings from this browser?")) {
+        safeStorageRemove(STORAGE_CHATS);
+        safeStorageRemove(STORAGE_SETTINGS);
+        safeStorageRemove(STORAGE_ACTIVE);
+        state.chats = [];
+        state.activeChatId = null;
+        state.settings = cloneObj(DEFAULT_SETTINGS);
+        state.sessionApiKey = "";
+        applyThemeAndMode();
+        renderChatList();
+        renderMessages();
+        closeSettings();
+        showToast("All local data cleared");
+      }
+    };
+
+    // Bit Guide Modal
+    function openBitGuide() {
+      closeSidebar();
+      updateRamCalculator();
+      $("bitGuideModal").className = "modal-overlay open";
+    }
+    function closeBitGuide() {
+      $("bitGuideModal").className = "modal-overlay";
+    }
+    $("openBitGuideTop").onclick = openBitGuide;
+    $("openBitGuideSide").onclick = openBitGuide;
+    $("closeBitGuideBtn").onclick = closeBitGuide;
+    $("closeBitGuideFootBtn").onclick = closeBitGuide;
+    $("calcParams").onchange = updateRamCalculator;
+    $("calcBits").onchange = updateRamCalculator;
+
+    var cmdBtns = document.querySelectorAll(".copy-cmd-btn");
+    var i;
+    for (i = 0; i < cmdBtns.length; i++) {
+      cmdBtns[i].onclick = function () {
+        copyText(this.getAttribute("data-cmd"), "Command copied!");
+      };
+    }
+
+    $("settingsModal").onclick = function (e) {
+      if (e.target === this) closeSettings();
+    };
+    $("bitGuideModal").onclick = function (e) {
+      if (e.target === this) closeBitGuide();
+    };
+
+    // Composer
+    $("composerInput").oninput = function () {
+      autoResizeComposer();
+      updateTokenCount();
+    };
+    $("composerInput").onkeydown = function (e) {
+      if (e.keyCode === 13 && !e.shiftKey) {
+        if (e.preventDefault) e.preventDefault();
+        sendMessage();
+      }
+    };
+    $("sendBtn").onclick = sendMessage;
+    $("stopBtn").onclick = function () {
+      if (state.abortFn) state.abortFn();
+    };
+
+    // File Attachment
+    $("attachBtn").onclick = function () { $("fileInput").click(); };
+    $("fileInput").onchange = function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      if (file.size > 200000) {
+        showToast("File too large (max 200 KB for low-RAM devices)");
+        this.value = "";
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        state.attachments.push({
+          name: file.name,
+          content: String(ev.target.result || "")
+        });
+        renderAttachments();
+        showToast("Attached " + file.name);
+      };
+      reader.readAsText(file);
+      this.value = "";
+    };
+
+    document.onkeydown = function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.keyCode === 75)) {
+        if (e.preventDefault) e.preventDefault();
+        createChat("New Chat");
+        $("composerInput").focus();
+      }
+      if (e.keyCode === 27) {
+        closeSettings();
+        closeBitGuide();
+        closeSidebar();
+      }
+    };
+
+    // PWA Install Prompt
+    window.addEventListener("beforeinstallprompt", function (e) {
+      if (e.preventDefault) e.preventDefault();
+      state.deferredInstallPrompt = e;
+      $("installAppBtn").className = "sidebar-foot-btn btn-ghost";
+    });
+    $("installAppBtn").onclick = function () {
+      if (!state.deferredInstallPrompt) return;
+      state.deferredInstallPrompt.prompt();
+      state.deferredInstallPrompt = null;
+      this.className = "sidebar-foot-btn btn-ghost hidden";
+    };
+  }
+
+  /* Optional Service Worker (only on http/https, never errors on file://) */
+  function registerServiceWorker() {
+    if (
+      (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") &&
+      navigator.serviceWorker &&
+      navigator.serviceWorker.register
+    ) {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* silent */ });
+    }
+  }
+
+  /* Boot */
+  function init() {
+    loadState();
+    applyThemeAndMode();
+    bindEvents();
+    renderChatList();
+    renderMessages();
+    updateTokenCount();
+    registerServiceWorker();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
